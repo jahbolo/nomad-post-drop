@@ -1,6 +1,67 @@
 # Reel pack: Can I run my AC on solar? (ac-on-solar)
 
-Status: CEO review, 12.12.2026. Built silent by the scheduled production task. Nothing voiced, posted, scheduled or boosted, and no ElevenLabs credits used.
+## v3 (12.12.2026, after Javed's notes): this is the version for review
+Javed's notes on v2: (1) the end card keeps "Send us a photo of your CEB bill." as usual, with no extra "Nomad Energy" line; only the voice must not finish on it (the voice ends on the tagline). (2) Show even more ACs and make it clear that a bigger or second battery is then needed.
+
+What changed in v3:
+- New scene 20.8 to 24.6 s: essentials + 3 ACs, 3,090 W, about 2 hours, then "Then CEB carries on." with the CEB ON chip.
+- New scene 24.6 to 29.0 s: "More ACs? Add a bigger or second battery." The 10 kWh battery moves left and a dashed battery labelled BIGGER OR SECOND BATTERY slides in beside it. Sub line: "We size it to your ACs and your bill." No runtime figure is given for the bigger or second battery.
+- 2 ACs scene shortened to 3.6 s. The separate call-to-action scene was dropped: the end card carries the CEB bill line.
+- End card 29.0 to 35.0 s: tagline artwork, "Send us a photo of your CEB bill.", WHATSAPP +230 5500 9652, held 3.4 s after the number lands.
+- Files: v3/ac-on-solar-novoice-v3.mp4 (35.0 s, 60 fps, CRF 10, silent), v3/ac-on-solar-cover-v3.png (same cover as v2), ac-on-solar-v2-vs-v3.png. v1 and v2 kept (v2's end card was corrected the same way).
+
+v3 numbers (all [CHECK], for Javed's approval):
+- 10.24 kWh x 90% = 9.216 kWh usable; x 0.92 losses = 8.48 kWh delivered.
+- Essentials 390 W; each AC 900 W night average.
+- 1 AC: 1,290 W, 6.57 h, "about 6 hours". 2 ACs: 2,190 W, 3.87 h, "about 3 hours". 3 ACs: 3,090 W, 2.74 h, "about 2 hours" (rounded down; 2.5 would also be true).
+- 3,090 W is inside the Solis 5K back-up rating (5 kW) and the BSM48200 standard discharge (100 A x 51.2 V = 5.1 kW). Stopped at 3 ACs: 4 ACs would be about 4 kW running, too close to the 5K limit with start-up surges (the 10K would be needed).
+- "Bigger or second battery": no size or hours stated.
+
+v3 review (issue list):
+
+| ID | Time | Department | Issue | Fix | Priority | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| V3-01 | 33 s | Strategy | End card said "Nomad Energy" instead of the usual CEB bill line | "Send us a photo of your CEB bill." restored (v2 and v3) | High | Fixed |
+| V3-02 | 24.6-29 s | Engineering, QA | First battery shown nearly empty next to a full new one; could read as "yours ran out, buy another" | Both batteries shown full: it compares capacity, not charge | Medium | Fixed |
+| V3-03 | 17.2-17.5 s | QA | Load climbs to 2,190 W a moment before the hours roll from 6 to 3 | Reads as the change in motion | Low | Open, accepted |
+| V3-04 | 24.6-29 s | Art | Second battery drawn dashed (an option, not a fitted part); no size shown | Intentional until Javed confirms sizes | Low | Open by design |
+
+v3 voiceover cue sheet (Javed Real Voice, eleven_v4; the voice ends on the tagline, not on the CEB bill):
+
+| Cue | In | Out | Line | Chars |
+| --- | --- | --- | --- | --- |
+| VO1 | 0.3 | 3.4 | Can solar run your AC? Short answer: yes. | 41 |
+| VO2 | 4.0 | 7.7 | In the day, the panels run it, and charge the battery too. | 58 |
+| VO3 | 8.3 | 11.9 | At night, the battery takes over. About 9 kilowatt hours you can use. | 69 |
+| VO4 | 12.8 | 16.8 | Fridge, lights, fans, TV, and one AC: about 6 hours. | 52 |
+| VO5 | 17.4 | 20.4 | Two ACs: about 3 hours. | 23 |
+| VO6 | 21.0 | 24.3 | Three ACs: about 2 hours. Then CEB carries on. | 46 |
+| VO7 | 24.9 | 28.6 | Want more? Then you need a bigger battery, or a second one. We size it with you. | 80 |
+| VO8 | 30.5 | 32.4 | Send us your CEB bill on WhatsApp. | 34 |
+| VO9 | 32.8 | 34.8 | Capture the sun. Put it to work. | 32 |
+
+Total about 435 characters: about 450 credits for one take with a preview, about 900 for two.
+
+v3 captions:
+Facebook and Instagram:
+Can solar run your AC? Yes.
+In the day, the panels run the AC and charge the battery. At night, a 10 kWh battery gives about 9 kWh you can use: with the fridge, lights, fans, TV and Wi-Fi on, that is about 6 hours with one AC, about 3 hours with two and about 2 hours with three. Then CEB carries on.
+Want more ACs on the battery for longer? Then you need a bigger battery or a second one. We size it to your ACs and your bill.
+Example home, typical night use. Your hours depend on what you run.
+Send a photo of your CEB bill on WhatsApp: +230 5500 9652, and tell us how many ACs you run.
+Capture the sun. Put it to work.
+#Mauritius #SolarMauritius #NomadEnergy #SolarBattery
+
+TikTok:
+Can solar run your AC? By day the panels do. At night a 10 kWh battery gives about 6 hours with one AC, 3 with two, 2 with three. More ACs? You need a bigger or second battery. Example home. Send your CEB bill on WhatsApp +230 5500 9652. Capture the sun. Put it to work. #Mauritius #SolarMauritius #NomadEnergy
+
+Sign-offs for v3: Strategy approved; Engineering approved with conditions (numbers above); Script approved; Art direction approved; Motion approved; Compliance approved with conditions (numbers; no size or price for the bigger or second battery); QA approved, reads with the sound off.
+
+---
+
+## v2 record (superseded by v3)
+
+Status (v2): CEO review, 12.12.2026. Built silent by the scheduled production task. Nothing voiced, posted, scheduled or boosted, and no ElevenLabs credits used.
 Pipeline: #1 in claude/content-pipeline.md. Built with the 1-battery case only; the 2-battery option stays out until Javed confirms it.
 
 Files (repo jahbolo/nomad-post-drop, drafts/ac-on-solar/):
