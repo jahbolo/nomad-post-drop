@@ -8,7 +8,9 @@ What changed in v3:
 - New scene 24.6 to 29.0 s: "More ACs? Add a bigger or second battery." The 10 kWh battery moves left and a dashed battery labelled BIGGER OR SECOND BATTERY slides in beside it. Sub line: "We size it to your ACs and your bill." No runtime figure is given for the bigger or second battery.
 - 2 ACs scene shortened to 3.6 s. The separate call-to-action scene was dropped: the end card carries the CEB bill line.
 - End card 29.0 to 35.0 s: tagline artwork, "Send us a photo of your CEB bill.", WHATSAPP +230 5500 9652, held 3.4 s after the number lands.
-- Files: v3/ac-on-solar-novoice-v3.mp4 (35.0 s, 60 fps, CRF 10, silent), v3/ac-on-solar-cover-v3.png (same cover as v2), ac-on-solar-v2-vs-v3.png. v1 and v2 kept (v2's end card was corrected the same way).
+- Files: v3/ac-on-solar-sfx-v3.mp4 (with sound effects), v3/ac-on-solar-novoice-v3.mp4 (35.0 s, 60 fps, CRF 10, silent), v3/ac-on-solar-cover-v3.png (same cover as v2), ac-on-solar-v2-vs-v3.png. v1 and v2 kept (v2's end card was corrected the same way).
+
+Sound effects (added 12.12.2026 on Javed's question): v3/ac-on-solar-sfx-v3.mp4 is the same picture with a sound-effects bed made in code (sfx.py, no ElevenLabs, no music, no voice). Soft click and air hiss when each AC switches on (0.7, 14.4, 17.5, 21.1 s), light ticks on chip flips and as each appliance switches on (rising pitch), a tick for every number the hours counter rolls through, short whooshes on scene changes, a soft tone as the hours land and as the second battery's "+" appears, and a low swell under the end card with a soft tone when the number lands. Mixed at about -19 LUFS, peak -1.5 dBFS; when the voice goes on, the effects drop well under it (voice at about -14 LUFS overall). Source wav: v3/sfx-v3.wav.
 
 v3 numbers (all [CHECK], for Javed's approval):
 - 10.24 kWh x 90% = 9.216 kWh usable; x 0.92 losses = 8.48 kWh delivered.
