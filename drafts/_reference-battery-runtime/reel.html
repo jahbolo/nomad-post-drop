@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:CalB;src:url(../CalSansUI-Bold.woff2)}
+@font-face{font-family:CalR;src:url(../CalSansUI-Regular.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#EDEAE6;overflow:hidden}
+svg{display:block}
+.h{font-family:CalB;font-size:72px;fill:#0B0B0B;letter-spacing:-0.36px}
+.d{font-family:CalB;font-size:96px;fill:#0B0B0B;letter-spacing:-0.96px}
+.lab{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#5E6265}
+.labk{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#0B0B0B}
+.chip{font-family:CalR;font-size:26px;letter-spacing:3.6px}
+.fine{font-family:CalR;font-size:24px;fill:#5E6265}
+.big{font-family:CalB;font-size:220px;fill:#0B0B0B;letter-spacing:-4px}
+.sub{font-family:CalR;font-size:40px;fill:#0B0B0B}
+.subb{font-family:CalB;font-size:40px;fill:#0B0B0B}
+.kwh{font-family:CalB;font-size:72px;fill:#0B0B0B;letter-spacing:-1px}
+.load{font-family:CalB;font-size:64px;fill:#0B0B0B;letter-spacing:-1px}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#0B0B0B" stroke-width="3"/></pattern>
+  <pattern id="hatchS" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="12" stroke="#6B6F72" stroke-width="2"/></pattern>
+  <clipPath id="batclip"><rect x="666" y="886" width="208" height="368" rx="10"/></clipPath>
+  <clipPath id="cntclip"><rect x="40" y="790" width="560" height="280"/></clipPath>
+  <clipPath id="wmclip"><rect id="wmrect" x="70" y="240" width="320" height="80"/></clipPath>
+  <clipPath id="ruleclip"><rect id="rulerect" x="80" y="335" width="920" height="10"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="#EDEAE6"/>
+<!-- night sky tint: flat steel, no gradient -->
+<rect id="sky" x="0" y="700" width="1080" height="562" fill="#6B6F72" opacity="0"/>
+
+<g clip-path="url(#wmclip)"><image href="../lockup-charcoal.svg" x="80" y="250" width="291" height="58.7"/></g>
+<g clip-path="url(#ruleclip)"><rect x="80" y="340" width="920" height="1" fill="#6B6F72"/></g>
+
+<g id="heads"></g>
+
+<!-- SUN (behind house) -->
+<g id="sun" opacity="0"><circle id="suncirc" cx="330" cy="880" r="34" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="3"/></g>
+
+<!-- HOUSE -->
+<g id="house">
+  <text id="clock" class="labk" x="120" y="800">19:00</text>
+  <g stroke="#0B0B0B" stroke-width="3" fill="#EDEAE6">
+    <polygon points="150,880 260,880 280,850 170,850"/>
+    <polygon points="280,880 390,880 410,850 300,850"/>
+  </g>
+  <g stroke="#0B0B0B" stroke-width="3"><line x1="160" y1="880" x2="160" y2="892"/><line x1="380" y1="880" x2="380" y2="892"/></g>
+  <rect x="110" y="892" width="440" height="22" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="130" y="914" width="400" height="346" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="300" y="1130" width="70" height="130" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+  <rect id="w1" x="170" y="970" width="100" height="90" fill="url(#hatch)" opacity="0.5"/>
+  <rect id="w2" x="400" y="970" width="100" height="90" fill="url(#hatch)" opacity="0.5"/>
+  <rect x="170" y="970" width="100" height="90" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+  <rect x="400" y="970" width="100" height="90" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+  <line x1="80" y1="1262" x2="940" y2="1262" stroke="#6B6F72" stroke-width="2"/>
+</g>
+<!-- battery to house flow -->
+<g id="hflow" opacity="0">
+  <line x1="660" y1="1190" x2="532" y2="1190" stroke="#6B6F72" stroke-width="2"/>
+  <line id="hflowd" x1="660" y1="1190" x2="532" y2="1190" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="6 14" stroke-linecap="round"/>
+</g>
+<!-- panels to battery flow (morning) -->
+<g id="pflow" opacity="0">
+  <path d="M410 862 C 520 800, 640 800, 770 862" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="pflowd" d="M410 862 C 520 800, 640 800, 770 862" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="6 14" stroke-linecap="round"/>
+</g>
+
+<!-- BATTERY -->
+<g id="battery" opacity="0">
+ <g id="batscale">
+  <rect x="738" y="862" width="64" height="20" rx="4" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="3"/>
+  <rect x="660" y="880" width="220" height="380" rx="14" fill="#EDEAE6"/>
+  <g clip-path="url(#batclip)">
+    <rect x="666" y="886" width="208" height="368" fill="#6B6F72" opacity="0.16"/>
+    <rect id="batfill" x="666" y="1254" width="208" height="0" fill="#6B6F72" opacity="0.62"/>
+    <rect id="batlevel" x="666" y="1254" width="208" height="3" fill="#0B0B0B"/>
+    <rect id="hres" x="666" y="886" width="208" height="37" fill="url(#hatchS)" opacity="0"/>
+  </g>
+  <rect x="660" y="880" width="220" height="380" rx="14" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+  <line id="usl" x1="660" y1="923" x2="880" y2="923" stroke="#0B0B0B" stroke-width="2" stroke-dasharray="12 8" opacity="0"/>
+  <text id="reslab" class="lab" style="font-size:18px" x="684" y="912" opacity="0">RESERVE</text>
+  <g id="kwhnum" opacity="0">
+    <text id="kwhv" class="kwh" x="770" y="1120" text-anchor="middle">0.0</text>
+    <text class="labk" x="770" y="1160" text-anchor="middle">KWH USABLE</text>
+  </g>
+ </g>
+ <g id="batlabs" opacity="0">
+  <text class="labk" x="660" y="1322">10 KWH BATTERY</text>
+ </g>
+</g>
+
+<!-- STATUS CHIPS -->
+<g id="chips">
+  <g id="cCEB"><rect x="80" y="1366" width="190" height="56" rx="28"/><text class="chip" x="108" y="1403">CEB ON</text></g>
+  <g id="cSOL"><rect x="282" y="1366" width="230" height="56" rx="28"/><text class="chip" x="310" y="1403">SOLAR OFF</text></g>
+  <g id="cBAT"><rect x="540" y="1366" width="330" height="56" rx="28"/><text class="chip" x="568" y="1403">BATTERY STANDBY</text></g>
+  
+</g>
+<text id="tenms" class="fine" style="font-size:28px" x="80" y="1474" opacity="0">The battery took over in under 10 ms. The lights stayed on.</text>
+
+<!-- COUNTER + LOAD -->
+<g id="counter" opacity="0">
+  <text id="hlab" class="lab" x="80" y="776">HOURS ON THE BATTERY</text>
+  <g clip-path="url(#cntclip)">
+    <text id="cA" class="big" x="68" y="1010">18</text>
+    <text id="cB" class="big" x="68" y="1010">17</text>
+  </g>
+  <text id="cunit" class="sub" x="340" y="1010">hours</text>
+  <line id="leader" x1="420" y1="836" x2="340" y2="884" stroke="#0B0B0B" stroke-width="1"/>
+  <g id="node" transform="translate(420,836)">
+    <circle id="nring" r="40" fill="none" stroke="#0B0B0B" stroke-width="2"/>
+    <line x1="-58" y1="0" x2="58" y2="0" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="14 5 4 5"/>
+    <line x1="0" y1="-58" x2="0" y2="58" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="14 5 4 5"/>
+    <circle id="ngold" r="10" fill="#D4AF37"/>
+  </g>
+  <text class="lab" x="80" y="1110">LOAD</text>
+  <text id="loadv" class="load" x="80" y="1182">0 W</text>
+</g>
+
+<!-- BUS + ICONS -->
+<g id="busg" opacity="0">
+  <path id="bus" d="M770 1262 L770 1330 L150 1330" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="busr" d="M770 1330 L850 1330" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="busd" d="M770 1262 L770 1330 L150 1330" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <path id="busdr" d="M770 1330 L850 1330" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-dasharray="5 15" stroke-linecap="round"/>
+</g>
+<g id="icons"></g>
+
+<!-- BOARDS -->
+<g id="boards" opacity="0">
+  <rect id="b1" x="80" y="760" width="420" height="430" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4" pathLength="1"/>
+  <g id="b1t">
+    <text class="labk" x="108" y="806">BACKUP BOARD</text>
+    <text class="sub" x="108" y="876">Fridge</text>
+    <text class="sub" x="108" y="934">Lights</text>
+    <text class="sub" x="108" y="992">Fans</text>
+    <text class="sub" x="108" y="1050">TV, Wi-Fi</text>
+    <text class="sub" x="108" y="1108">AC, if wired</text>
+  </g>
+  <g id="b2">
+    <rect x="80" y="1226" width="420" height="190" fill="none" stroke="#6B6F72" stroke-width="2" stroke-dasharray="12 8"/>
+    <text class="lab" x="108" y="1272">REST OF THE HOUSE</text>
+    <text class="sub" x="108" y="1336" style="fill:#5E6265">Off in a power cut</text>
+  </g>
+  <path id="wire" d="M660 1070 L580 1070 L580 975 L500 975" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="wired" d="M660 1070 L580 1070 L580 975 L500 975" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <g id="bnode" transform="translate(500,975)">
+    <circle r="34" fill="none" stroke="#0B0B0B" stroke-width="2"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="12 4 3 4"/>
+    <line x1="0" y1="-48" x2="0" y2="48" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="12 4 3 4"/>
+    <circle r="9" fill="#D4AF37"/>
+  </g>
+</g>
+
+<text id="fine" class="fine" x="80" y="1572" opacity="0">Example home, typical loads. Your hours depend on what you run.</text>
+
+<!-- END CARD: brand artwork -->
+<defs>
+  <linearGradient id="artfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.16" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="0.9" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="artmask" maskContentUnits="userSpaceOnUse"><rect x="0" y="540" width="1080" height="521" fill="url(#artfade)"/></mask>
+</defs>
+<g id="endcard" opacity="0">
+  <rect width="1080" height="1920" fill="#010101"/>
+  <image id="elogo" href="../lockup-bone.svg" x="80" y="250" width="291" height="58.7"/>
+  <g id="eart" mask="url(#artmask)"><image href="../art-sun.png" x="0" y="540" width="1080" height="520.0" preserveAspectRatio="none"/></g>
+  <text id="e1" style="font-family:CalB;font-size:58px;fill:#EDEAE6;letter-spacing:-0.3px" x="80" y="1210">Send us a photo of your CEB bill.</text>
+  <text id="e2" class="lab" style="fill:#A3A6A8" x="80" y="1320">WHATSAPP</text>
+  <text id="e3" style="font-family:CalB;font-size:88px;fill:#EDEAE6;letter-spacing:-1px" x="80" y="1418">+230 5500 9652</text>
+  <text id="e4" class="lab" style="fill:#A3A6A8" x="80" y="1620">NOMADENERGY.MU</text>
+</g>
+</svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const cl=x=>x<0?0:x>1?1:x;
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};      // ease in-out cubic
+const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};                         // ease out cubic
+const bk=x=>{x=cl(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}; // ease out back
+const seg=(t,a,b,f=io)=>f((t-a)/(b-a));
+const win=(t,a,b,fi=.35,fo=.35)=>Math.min(seg(t,a,a+fi,eo),1-seg(t,b-fo,b,io));
+
+// scene starts (seconds)
+const S1=0,S2=4.0,S3=8.6,S4=14.8,S5=19.8,S6=24.6,S7=28.4,END=35.4;
+
+// ---------- headlines ----------
+// each line: [text, highlightText or null, appearTime]
+const HEADS=[
+ [S1,S2,[['Power cut at 7 pm.','7 pm',.15],['How long will a',null,.55],['battery last?',null,.7]]],
+ [S2,S3,[['About 9 kWh','9 kWh',.15],['you can use.',null,.3]]],
+ [S3,S4,[['Essentials on:',null,.2],['about 20 hours.','20 hours',2.7]]],
+ [S4,S5,[['Add 1 AC:',null,.2],['about 6 hours.','6 hours',1.1]]],
+ [S5,S6,[['It runs the circuits',null,.2],['we wire to it.',null,.35]]],
+ [S6,S7,[['Morning: the panels',null,.2],['charge it again.',null,.35]]],
+ [S7,99,[['Send a photo of',null,.5],['your CEB bill.',null,.65]]],
+];
+const hg=$('heads'); const HL=[];
+HEADS.forEach((h,si)=>{
+  const g=document.createElementNS(NS,'g'); hg.appendChild(g);
+  const lines=h[2].map((ln,i)=>{
+    const lg=document.createElementNS(NS,'g'); g.appendChild(lg);
+    const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','h'); tx.setAttribute('x',80); tx.setAttribute('y',452+i*76); tx.textContent=ln[0]; lg.appendChild(tx);
+    let ul=null;
+    if(ln[1]){ ul=document.createElementNS(NS,'rect'); ul.setAttribute('height',5); ul.setAttribute('y',452+i*76+9); ul.setAttribute('fill','#0B0B0B'); lg.appendChild(ul); }
+    return {lg,tx,ul,hl:ln[1],at:h[0]+ln[2]};
+  });
+  HL.push({g,a:h[0],b:h[1],lines});
+});
+function measure(){
+  HL.forEach(h=>h.lines.forEach(l=>{ if(!l.hl) return;
+    const i=l.tx.textContent.indexOf(l.hl);
+    l.ux=80+l.tx.getSubStringLength(0,i); l.uw=l.tx.getSubStringLength(i,l.hl.length);
+    l.ul.setAttribute('x',l.ux); }));
+}
+function heads(t){
+  HL.forEach(h=>{
+    const vis = t>=h.a-0.01 && t<h.b+0.01;
+    h.g.setAttribute('display',vis?'inline':'none'); if(!vis) return;
+    const out = h.b>90?0:seg(t,h.b-0.32,h.b,io);
+    h.lines.forEach(l=>{
+      const p=seg(t,l.at,l.at+0.45,eo);
+      const y=(1-p)*26 - out*18;
+      l.lg.setAttribute('transform',`translate(0,${y})`);
+      l.lg.setAttribute('opacity',p*(1-out));
+      if(l.ul){ l.ul.setAttribute('width', l.uw*seg(t,l.at+0.35,l.at+0.85,io)); }
+    });
+  });
+}
+
+// ---------- icons ----------
+const ICONS=[
+ ['FRIDGE',100,'<rect x="-26" y="-50" width="52" height="96" rx="5"/><line x1="-26" y1="-12" x2="26" y2="-12"/><line x1="16" y1="-38" x2="16" y2="-24"/><line x1="16" y1="0" x2="16" y2="18"/>'],
+ ['LIGHTS',70,'<circle cx="0" cy="-14" r="26"/><path d="M-12 12 L-12 30 L12 30 L12 12"/><line x1="-10" y1="40" x2="10" y2="40"/>'],
+ ['FANS',120,'<circle r="6"/><path d="M0 -6 C-10 -30 10 -44 14 -30 C16 -20 6 -12 0 -6"/><path d="M5 3 C30 4 34 26 20 28 C10 30 6 18 5 3"/><path d="M-5 3 C-22 20 -38 8 -30 -2 C-24 -10 -12 -4 -5 3"/><line x1="0" y1="6" x2="0" y2="46"/>'],
+ ['TV',80,'<rect x="-48" y="-36" width="96" height="62" rx="4"/><line x1="-18" y1="44" x2="18" y2="44"/><line x1="0" y1="26" x2="0" y2="44"/>'],
+ ['WI-FI',20,'<rect x="-40" y="8" width="80" height="30" rx="5"/><line x1="-24" y1="8" x2="-32" y2="-30"/><line x1="24" y1="8" x2="32" y2="-30"/><circle cx="-24" cy="23" r="3"/><circle cx="-10" cy="23" r="3"/>'],
+ ['AC',900,'<rect x="-54" y="-26" width="108" height="44" rx="7"/><line x1="-40" y1="8" x2="40" y2="8"/><path d="M-30 30 l-6 14 M0 30 l0 16 M30 30 l6 14"/>'],
+];
+const IX=[150,290,430,570,710,850];
+const icg=$('icons'); const IC=[];
+ICONS.forEach((ic,i)=>{
+  const g=document.createElementNS(NS,'g'); icg.appendChild(g);
+  g.innerHTML=`<line x1="${IX[i]}" y1="1330" x2="${IX[i]}" y2="1376" stroke="#6B6F72" stroke-width="2"/>
+   <line class="dr" x1="${IX[i]}" y1="1330" x2="${IX[i]}" y2="1376" stroke="#0B0B0B" stroke-width="${i==5?5:4}" stroke-dasharray="5 15" stroke-linecap="round"/>
+   <g class="ib" transform="translate(${IX[i]},1440)"><g class="sc"><g class="ico" fill="none" stroke-linecap="round" stroke-linejoin="round">${ic[2]}</g></g>
+   <text class="lab" x="0" y="96" text-anchor="middle">${ic[0]}</text></g>`;
+  IC.push({g,dr:g.querySelector('.dr'),sc:g.querySelector('.sc'),ico:g.querySelector('.ico'),lab:g.querySelector('text'),w:ic[1]});
+});
+const ION=[S3+0.9,S3+1.25,S3+1.6,S3+1.95,S3+2.3,S4+0.55];
+
+// flow distance with variable speed (px/s): base 38, AC from S4+0.55 to 125
+function speed(t){ return 38 + 87*seg(t,S4+0.55,S4+1.4,io)*(t<S5?1:0); }
+function dist(t,t0){ let d=0; for(let x=t0;x<t;x+=0.02){ d+=speed(x)*Math.min(0.02,t-x);} return d; }
+
+// chips
+function chip(id,label,on,p){
+  const g=$(id); const r=g.querySelector('rect'), tx=g.querySelector('text');
+  r.setAttribute('fill', on?'#0B0B0B':'none'); r.setAttribute('stroke', on?'#0B0B0B':'#6B6F72'); r.setAttribute('stroke-width', 2);
+  tx.setAttribute('fill', on?'#EDEAE6':'#5E6265'); tx.textContent=label; r.setAttribute('width', Math.round(tx.getComputedTextLength()+56));
+  const s=p===undefined?1:p; g.setAttribute('transform',`translate(0,0)`);
+  return g;
+}
+function pop(g,cx,cy,p){ const s=1+0.08*Math.sin(Math.PI*cl(p)); g.setAttribute('transform',`translate(${cx},${cy}) scale(${s}) translate(${-cx},${-cy})`); }
+
+window.render=function(t){
+  heads(t);
+  // wordmark + rule: wipe out and back in for the end card (logo moment)
+  const wo=seg(t,S7-0.05,S7+0.25,io), wi=seg(t,S7+0.35,S7+1.15,io);
+  const ww = t<S7+0.3 ? 320*(1-wo) : 320*wi;
+  $('wmrect').setAttribute('width',ww);
+  $('rulerect').setAttribute('width', t<S7+0.3 ? 920 : 920*seg(t,S7+0.5,S7+1.3,io));
+  if(t<S7-0.05) $('wmrect').setAttribute('width',320);
+
+  // sky (night) only with the house
+  let sky = 0.07*seg(t,0,1.2,io) + 0.04*seg(t,1.2,S2,io);
+  sky *= 1-seg(t,S3,S3+0.5,io);
+  if(t>=S6) sky = 0.11*seg(t,S6+0.25,S6+0.7,io)*(1-seg(t,S6+0.9,S6+2.0,io));
+  $('sky').setAttribute('opacity', sky);
+
+  // house: in for S1-S2, slides out at S3, back at S6, out at S7
+  let hx=0, ho=1;
+  if(t>=S2 && t<S3){ ho=1-0.6*seg(t,S2,S2+0.6,io); hx=-30*seg(t,S2,S2+0.6,io); }
+  if(t>=S3 && t<S6){ const p=seg(t,S3,S3+0.5,io); ho=0.4*(1-p); hx=-30-80*p; }
+  if(t>=S6){ const p=seg(t,S6+0.25,S6+0.9,eo); ho=p; hx=-110*(1-p); }
+  if(t>=S7){ ho*=1-seg(t,S7,S7+0.35,io); }
+  $('house').setAttribute('opacity',ho); $('house').setAttribute('transform',`translate(${hx},0)`);
+  $('clock').textContent = t>=S6?'06:30':'19:00';
+  const lit = t<S6 ? 0.5 : 0.5*(1-seg(t,S6+0.8,S6+1.6,io));
+  $('w1').setAttribute('opacity',lit); $('w2').setAttribute('opacity',lit);
+
+  // battery
+  let bo=seg(t,0.25,0.8,eo); if(t>=S7) bo=1-seg(t,S7,S7+0.35,io);
+  $('battery').setAttribute('opacity',bo);
+  let sc=1+0.12*seg(t,S2+0.2,S2+0.9,io)*(1-seg(t,S3,S3+0.6,io));
+  $('batscale').setAttribute('transform',`translate(770,1070) scale(${sc}) translate(-770,-1070)`);
+  // levels: total 0..1 over inner height; usable band is bottom 80%
+  let usable=1;                                   // fraction of usable band filled (dark)
+  if(t>=S2 && t<S3) usable = seg(t,S2+0.7,S2+2.7,io);
+  if(t>=S3) usable = 1 - 0.07*seg(t,S3+2.4,S4,(x)=>cl(x)) ;
+  if(t>=S4) usable = 0.93 - 0.48*seg(t,S4+1.0,S5,(x)=>cl(x));
+  if(t>=S5) usable = 0.45;
+  if(t>=S6) usable = 0.45 + 0.55*seg(t,S6+1.2,S7-0.2,io);
+  const H=368, uH=H*0.9;
+  let fillH, fop=0.62;
+  if(t<S2){ fillH=H; }
+  else if(t<S2+0.65){ fillH=H; fop=0.62*(1-seg(t,S2,S2+0.6,io)); }
+  else { fillH=uH*usable; }
+  $('batfill').setAttribute('opacity',fop); $('batlevel').setAttribute('opacity', fop>0.3 && fillH>2 ? 1:0);
+  $('batfill').setAttribute('y',1254-fillH); $('batfill').setAttribute('height',fillH);
+  $('batlevel').setAttribute('y',1254-fillH-1.5);
+  const sp=seg(t,S2+2.7,S2+3.3,io);
+  $('hres').setAttribute('opacity',0.7*sp); $('usl').setAttribute('opacity',sp); $('reslab').setAttribute('opacity',sp);
+  $('batlabs').setAttribute('opacity', win(t,S2+3.0,S3+0.1,0.5,0.4));
+  // kWh count inside the battery during S2
+  $('kwhnum').setAttribute('opacity', win(t,S2+0.6,S3+0.1,0.3,0.4));
+  $('kwhv').textContent=(9.2*seg(t,S2+0.7,S2+2.7,io)).toFixed(1);
+
+  // battery to house flow (S1)
+  $('hflow').setAttribute('opacity', win(t,1.1,S2+0.3,0.3,0.3));
+  $('hflowd').setAttribute('stroke-dashoffset', -dist(t,0));
+
+  // chips
+  const cut=1.0;
+  chip('cCEB', t<cut?'CEB ON':'CEB OFF', t<cut);
+  chip('cSOL', (t>=S6+1.0&&t<S7)?'SOLAR ON':'SOLAR OFF', t>=S6+1.0&&t<S7);
+  chip('cBAT', t<cut+0.05?'BATTERY STANDBY':'BATTERY ON', t>=cut+0.05);
+  pop($('cCEB'),175,1394,seg(t,cut,cut+0.3,(x)=>cl(x)));
+  pop($('cBAT'),705,1394,seg(t,cut+0.05,cut+0.4,(x)=>cl(x)));
+  pop($('cSOL'),405,1394,seg(t,S6+1.0,S6+1.35,(x)=>cl(x)));
+  let co = 1 - seg(t,S3,S3+0.4,io); if(t>=S6) co=seg(t,S6+0.3,S6+0.8,eo)*(1-seg(t,S7,S7+0.3,io));
+  $('chips').setAttribute('opacity', co);
+  $('tenms').setAttribute('opacity', win(t,1.3,S2,0.4,0.3));
+
+  // counter + load (S3..S5)
+  $('counter').setAttribute('opacity', win(t,S3+0.3,S5+0.35,0.4,0.35));
+  // counter value: rolls in to 18 at S3+2.5, ticks down to 5 from S4+1.0
+  let v=20, roll=0;
+  const appear=seg(t,S3+2.4,S3+3.0,eo);
+  if(t>=S4+0.9) v=20-14*seg(t,S4+0.9,S4+2.6,io);
+  const cur=Math.ceil(v-1e-6), frac=cur-v;           // 0..1
+  const enter=(1-appear)*40;
+  $('cA').textContent=cur; $('cB').textContent=cur-1;
+  $('cA').setAttribute('transform',`translate(0,${enter - frac*34})`); $('cA').setAttribute('opacity',appear*(1-frac));
+  $('cB').setAttribute('transform',`translate(0,${(1-frac)*34})`); $('cB').setAttribute('opacity',frac>0.001?frac:0);
+  const wA=$('cA').getComputedTextLength(), wB=$('cB').getComputedTextLength();
+  const w = frac>0.001 ? wA*(1-frac)+wB*frac : wA;
+  const unitx=68+w+24, nx=68+w+70, lx=68+w-4;
+  $('cunit').setAttribute('x',unitx); $('cunit').setAttribute('opacity',appear);
+  $('node').setAttribute('transform',`translate(${nx},836) scale(${0.6+0.4*bk(seg(t,S3+2.8,S3+3.3,(x)=>cl(x)))})`);
+  $('node').setAttribute('opacity', seg(t,S3+2.8,S3+3.1,eo));
+  $('leader').setAttribute('x1',nx); $('leader').setAttribute('x2',lx); $('leader').setAttribute('y2',880); $('leader').setAttribute('opacity',seg(t,S3+3.0,S3+3.3,eo));
+  $('hlab').setAttribute('opacity', seg(t,S3+2.3,S3+2.8,eo));
+  // load (W)
+  let load=0; IC.forEach((ic,i)=>{ load+=ic.w*seg(t,ION[i],ION[i]+0.35,io); });
+  $('loadv').textContent=Math.round(load/10)*10 >= 1000 ? (Math.round(load/10)*10).toLocaleString('en-US')+' W' : Math.round(load/10)*10+' W';
+
+  // bus + icons
+  const busO=win(t,S3+0.3,S5+0.35,0.4,0.35);
+  $('busg').setAttribute('opacity',busO);
+  const blen=68+620; $('bus').setAttribute('stroke-dasharray',blen); $('bus').setAttribute('stroke-dashoffset',blen*(1-seg(t,S3+0.3,S3+0.9,io)));
+  $('busr').setAttribute('opacity', seg(t,S4+0.3,S4+0.6,eo));
+  const d=dist(t,0);
+  $('busd').setAttribute('stroke-dashoffset',-d); $('busd').setAttribute('opacity',seg(t,S3+0.9,S3+1.2,eo));
+  $('busdr').setAttribute('stroke-dashoffset',-d); $('busdr').setAttribute('opacity',seg(t,S4+0.55,S4+0.8,eo));
+  IC.forEach((ic,i)=>{
+    const isAC=i===5;
+    const vis = isAC ? seg(t,S4+0.2,S4+0.55,eo) : seg(t,S3+0.5,S3+0.9,eo);
+    const on = seg(t,ION[i],ION[i]+0.3,eo);
+    ic.g.setAttribute('opacity', vis*busO);
+    const dx = isAC ? 30*(1-vis) : 0;
+    ic.g.setAttribute('transform',`translate(${dx},0)`);
+    ic.ico.setAttribute('stroke', on>0.5?'#0B0B0B':'#6B6F72');
+    ic.ico.setAttribute('stroke-width', 2+2*on);
+    ic.ico.setAttribute('opacity', 0.45+0.55*on);
+    ic.lab.setAttribute('class', on>0.5?'labk':'lab');
+    const s=0.9+0.1*bk(seg(t,ION[i],ION[i]+0.45,(x)=>cl(x)));
+    ic.sc.setAttribute('transform',`scale(${t<ION[i]?0.9:s})`);
+    ic.dr.setAttribute('opacity', on); ic.dr.setAttribute('stroke-dashoffset', -d);
+  });
+
+  // boards (S5)
+  const bo2=win(t,S5+0.2,S6+0.05,0.3,0.4);
+  $('boards').setAttribute('opacity',bo2);
+  $('b1').setAttribute('stroke-dasharray',1); $('b1').setAttribute('stroke-dashoffset',1-seg(t,S5+0.2,S5+0.9,io));
+  $('b1t').setAttribute('opacity',seg(t,S5+0.6,S5+1.0,eo));
+  $('b2').setAttribute('opacity',seg(t,S5+1.6,S5+2.0,eo));
+  const wl=80+95+80; $('wire').setAttribute('stroke-dasharray',wl); $('wire').setAttribute('stroke-dashoffset',wl*(1-seg(t,S5+0.8,S5+1.4,io)));
+  $('wired').setAttribute('opacity',seg(t,S5+1.3,S5+1.6,eo)); $('wired').setAttribute('stroke-dashoffset',-dist(t,0));
+  const bn=$('bnode'); const bp=seg(t,S5+1.4,S5+1.9,(x)=>cl(x));
+  bn.setAttribute('transform',`translate(500,975) scale(${0.6+0.4*bk(bp)})`); bn.setAttribute('opacity',seg(t,S5+1.4,S5+1.6,eo));
+
+  // sun + panels flow (S6)
+  const so=seg(t,S6+0.3,S6+0.8,eo)*(1-seg(t,S7,S7+0.3,io));
+  $('sun').setAttribute('opacity',so);
+  $('suncirc').setAttribute('cy', 880-110*seg(t,S6+0.3,S6+1.6,io));
+  $('pflow').setAttribute('opacity', seg(t,S6+1.0,S6+1.4,eo)*(1-seg(t,S7,S7+0.3,io)));
+  $('pflowd').setAttribute('stroke-dashoffset', -60*(t-S6));
+
+  // fine print
+  $('fine').setAttribute('opacity', win(t,S3+0.6,S6,0.4,0.35));
+
+  // end card: fade to black, artwork, then CTA below it
+  const eb=seg(t,S7,S7+0.4,io);
+  $('endcard').setAttribute('opacity', eb);
+  const pa=seg(t,S7+0.25,S7+1.6,eo);
+  $('eart').setAttribute('opacity',pa);
+  const esc=1.04-0.04*seg(t,S7+0.25,END,eo);
+  $('eart').setAttribute('transform',`translate(540,800) scale(${esc}) translate(-540,-800)`);
+  $('elogo').setAttribute('opacity',seg(t,S7+0.5,S7+1.1,eo));
+  [['e1',1.9],['e2',2.4],['e3',2.5],['e4',3.0]].forEach(([id,o])=>{
+    const p=seg(t,S7+o,S7+o+0.45,eo);
+    $(id).setAttribute('opacity',p); $(id).setAttribute('transform',`translate(0,${(1-p)*22})`);
+  });
+};
+
+window.renderCover=function(){
+  window.render(2.6);
+  // replace headline with a large thumbnail headline
+  $('heads').setAttribute('display','none');
+  const g=document.createElementNS(NS,'g'); g.id='cov'; $('s').appendChild(g);
+  ['How long does','a battery last in','a power cut?'].forEach((l,i)=>{
+    const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','d'); tx.setAttribute('x',80); tx.setAttribute('y',470+i*100); tx.textContent=l; g.appendChild(tx);});
+  $('tenms').setAttribute('opacity',0);
+};
+document.fonts.ready.then(()=>{ measure(); window.render(0); document.body.dataset.ready='1'; });
+</script>
+</body></html>
