@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Nomad Energy reel: Can I run my AC on solar? v1 (silent). Dark ground. render(t) draws frame t (s). -->
+<style>
+@font-face{font-family:CalB;src:url(../CalSansUI-Bold.woff2)}
+@font-face{font-family:CalR;src:url(../CalSansUI-Regular.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#0B0B0B;overflow:hidden}
+svg{display:block}
+.h{font-family:CalB;font-size:72px;fill:#EDEAE6;letter-spacing:-0.36px}
+.d{font-family:CalB;font-size:96px;fill:#EDEAE6;letter-spacing:-0.96px}
+.lab{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#9A9DA0}
+.labk{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#EDEAE6}
+.chip{font-family:CalR;font-size:26px;letter-spacing:3.6px}
+.fine{font-family:CalR;font-size:24px;fill:#9A9DA0}
+.big{font-family:CalB;font-size:220px;fill:#EDEAE6;letter-spacing:-4px}
+.sub{font-family:CalR;font-size:40px;fill:#EDEAE6}
+.kwh{font-family:CalB;font-size:72px;fill:#EDEAE6;letter-spacing:-1px}
+.load{font-family:CalB;font-size:64px;fill:#EDEAE6;letter-spacing:-1px}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#EDEAE6" stroke-width="3"/></pattern>
+  <pattern id="hatchS" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="12" stroke="#6B6F72" stroke-width="2"/></pattern>
+  <clipPath id="batclip"><rect x="666" y="886" width="208" height="368" rx="10"/></clipPath>
+  <clipPath id="cntclip"><rect x="40" y="790" width="560" height="280"/></clipPath>
+  <clipPath id="wmclip"><rect id="wmrect" x="70" y="240" width="320" height="80"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="#0B0B0B"/>
+
+<g clip-path="url(#wmclip)"><image href="../../assets/lockup-bone.svg" x="80" y="250" width="291" height="58.7"/></g>
+<rect id="rule" x="80" y="340" width="920" height="1" fill="#6B6F72"/>
+
+<g id="heads"></g>
+
+<!-- SUN -->
+<g id="sun"><circle id="suncirc" cx="600" cy="760" r="34" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="3"/>
+  <g id="sunticks" stroke="#EDEAE6" stroke-width="3" stroke-linecap="round"></g></g>
+
+<!-- HOUSE -->
+<g id="house">
+  <text id="clock" class="labk" x="130" y="800">14:00</text>
+  <g stroke="#EDEAE6" stroke-width="3" fill="#0B0B0B">
+    <polygon points="150,880 260,880 280,850 170,850"/>
+    <polygon points="280,880 390,880 410,850 300,850"/>
+  </g>
+  <g stroke="#EDEAE6" stroke-width="3"><line x1="160" y1="880" x2="160" y2="892"/><line x1="380" y1="880" x2="380" y2="892"/></g>
+  <rect x="110" y="892" width="440" height="22" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="4"/>
+  <rect x="130" y="914" width="400" height="346" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="4"/>
+  <rect x="300" y="1130" width="70" height="130" fill="none" stroke="#EDEAE6" stroke-width="4"/>
+  <rect id="w1" x="170" y="1010" width="100" height="80" fill="url(#hatch)" opacity="0"/>
+  <rect id="w2" x="400" y="1010" width="100" height="80" fill="url(#hatch)" opacity="0"/>
+  <rect x="170" y="1010" width="100" height="80" fill="none" stroke="#EDEAE6" stroke-width="3"/>
+  <rect x="400" y="1010" width="100" height="80" fill="none" stroke="#EDEAE6" stroke-width="3"/>
+  <!-- indoor AC unit -->
+  <g id="acunit">
+    <rect x="170" y="940" width="150" height="40" rx="6" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="3"/>
+    <line x1="184" y1="968" x2="306" y2="968" stroke="#EDEAE6" stroke-width="2"/>
+    <g id="air" stroke="#EDEAE6" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path id="a1" d="M200 986 q6 8 0 16 q-6 8 0 16"/>
+      <path id="a2" d="M245 986 q6 8 0 16 q-6 8 0 16"/>
+      <path id="a3" d="M290 986 q6 8 0 16 q-6 8 0 16"/>
+    </g>
+  </g>
+  <line x1="80" y1="1262" x2="940" y2="1262" stroke="#6B6F72" stroke-width="2"/>
+</g>
+<!-- panels to AC flow (day) -->
+<g id="dflow" opacity="0">
+  <path d="M345 850 L345 820 L470 820 L470 1000 L330 1000 L330 980" fill="none" stroke="#6B6F72" stroke-width="2"/>
+</g>
+<!-- battery to house flow (night) -->
+<g id="hflow" opacity="0">
+  <line x1="660" y1="1190" x2="532" y2="1190" stroke="#6B6F72" stroke-width="2"/>
+  <line id="hflowd" x1="660" y1="1190" x2="532" y2="1190" stroke="#EDEAE6" stroke-width="4" stroke-dasharray="6 14" stroke-linecap="round"/>
+</g>
+<!-- panels to battery flow (day) -->
+<g id="pflow" opacity="0">
+  <path d="M410 862 C 520 800, 640 800, 770 862" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="pflowd" d="M410 862 C 520 800, 640 800, 770 862" fill="none" stroke="#EDEAE6" stroke-width="4" stroke-dasharray="6 14" stroke-linecap="round"/>
+</g>
+
+<!-- BATTERY -->
+<g id="battery" opacity="0">
+ <g id="batscale">
+  <rect x="738" y="862" width="64" height="20" rx="4" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="3"/>
+  <rect x="660" y="880" width="220" height="380" rx="14" fill="#0B0B0B"/>
+  <g clip-path="url(#batclip)">
+    <rect x="666" y="886" width="208" height="368" fill="#6B6F72" opacity="0.18"/>
+    <rect id="batfill" x="666" y="1254" width="208" height="0" fill="#6B6F72" opacity="0.7"/>
+    <rect id="batlevel" x="666" y="1254" width="208" height="3" fill="#EDEAE6"/>
+    <rect id="hres" x="666" y="886" width="208" height="37" fill="url(#hatchS)" opacity="0.7"/>
+  </g>
+  <rect x="660" y="880" width="220" height="380" rx="14" fill="none" stroke="#EDEAE6" stroke-width="4"/>
+  <line x1="660" y1="923" x2="880" y2="923" stroke="#EDEAE6" stroke-width="2" stroke-dasharray="12 8"/>
+  <g id="kwhnum" opacity="0">
+    <text id="kwhv" class="kwh" x="770" y="1120" text-anchor="middle">9.2</text>
+    <text class="labk" x="770" y="1160" text-anchor="middle">KWH USABLE</text>
+  </g>
+ </g>
+ <text id="batlab" class="labk" x="660" y="1322" opacity="0">10 KWH BATTERY</text>
+</g>
+
+<!-- STATUS CHIPS -->
+<g id="chips">
+  <g id="cSOL"><rect y="1366" height="56" rx="28"/><text class="chip" y="1403">SOLAR ON</text></g>
+  <g id="cAC"><rect y="1366" height="56" rx="28"/><text class="chip" y="1403">AC ON</text></g>
+  <g id="cBAT"><rect y="1366" height="56" rx="28"/><text class="chip" y="1403">BATTERY CHARGING</text></g>
+</g>
+
+<!-- COUNTER + LOAD -->
+<g id="counter" opacity="0">
+  <text id="hlab" class="lab" x="80" y="776">HOURS ON THE BATTERY</text>
+  <g clip-path="url(#cntclip)">
+    <text id="cA" class="big" x="68" y="1010">6</text>
+    <text id="cB" class="big" x="68" y="1010">5</text>
+  </g>
+  <text id="cunit" class="sub" x="340" y="1010">hours</text>
+  <line id="leader" x1="420" y1="836" x2="340" y2="884" stroke="#EDEAE6" stroke-width="1"/>
+  <g id="node" transform="translate(420,836)">
+    <circle r="40" fill="none" stroke="#EDEAE6" stroke-width="2"/>
+    <line x1="-58" y1="0" x2="58" y2="0" stroke="#EDEAE6" stroke-width="1.5" stroke-dasharray="14 5 4 5"/>
+    <line x1="0" y1="-58" x2="0" y2="58" stroke="#EDEAE6" stroke-width="1.5" stroke-dasharray="14 5 4 5"/>
+    <circle r="10" fill="#D4AF37"/>
+  </g>
+  <text class="lab" x="80" y="1110">LOAD</text>
+  <text id="loadv" class="load" x="80" y="1182">0 W</text>
+</g>
+
+<!-- BUS + ICONS -->
+<g id="busg" opacity="0">
+  <path id="bus" d="M770 1262 L770 1330 L150 1330" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="busr" d="M770 1330 L850 1330" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="busd" d="M770 1262 L770 1330 L150 1330" fill="none" stroke="#EDEAE6" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <path id="busdr" d="M770 1330 L850 1330" fill="none" stroke="#EDEAE6" stroke-width="5" stroke-dasharray="5 15" stroke-linecap="round"/>
+</g>
+<g id="icons"></g>
+
+<!-- CTA: CEB bill -->
+<g id="bill" opacity="0">
+  <rect x="80" y="760" width="400" height="520" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="4"/>
+  <text class="labk" x="112" y="818">CEB</text>
+  <text class="lab" x="112" y="852">ELECTRICITY BILL</text>
+  <g stroke="#6B6F72" stroke-width="2">
+    <line x1="112" y1="906" x2="448" y2="906"/><line x1="112" y1="956" x2="400" y2="956"/>
+    <line x1="112" y1="1006" x2="430" y2="1006"/><line x1="112" y1="1056" x2="360" y2="1056"/>
+  </g>
+  <rect x="112" y="1120" width="336" height="110" fill="url(#hatchS)" stroke="#EDEAE6" stroke-width="2"/>
+  <!-- phone -->
+  <rect x="600" y="820" width="260" height="460" rx="30" fill="#0B0B0B" stroke="#EDEAE6" stroke-width="4"/>
+  <line x1="690" y1="850" x2="770" y2="850" stroke="#EDEAE6" stroke-width="3" stroke-linecap="round"/>
+  <rect id="thumb" x="636" y="900" width="188" height="240" fill="none" stroke="#EDEAE6" stroke-width="2"/>
+  <g stroke="#6B6F72" stroke-width="2"><line x1="656" y1="940" x2="800" y2="940"/><line x1="656" y1="970" x2="780" y2="970"/><line x1="656" y1="1000" x2="790" y2="1000"/></g>
+  <rect x="656" y="1060" width="148" height="56" fill="url(#hatchS)"/>
+  <path id="send" d="M500 1040 L580 1040" stroke="#EDEAE6" stroke-width="3" fill="none" stroke-dasharray="6 10" stroke-linecap="round"/>
+</g>
+
+<text id="fine" class="fine" x="80" y="1574" opacity="0">Example home, typical night use. Your hours depend on what you run.</text>
+
+<!-- END CARD -->
+<defs>
+  <linearGradient id="artfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.16" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="0.9" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="artmask" maskContentUnits="userSpaceOnUse"><rect x="0" y="540" width="1080" height="521" fill="url(#artfade)"/></mask>
+</defs>
+<g id="endcard" opacity="0">
+  <rect width="1080" height="1920" fill="#010101"/>
+  <image id="elogo" href="../../assets/lockup-bone.svg" x="80" y="250" width="291" height="58.7"/>
+  <g id="eart" mask="url(#artmask)"><image href="../../assets/capture-the-sun-crop.png" x="0" y="540" width="1080" height="520" preserveAspectRatio="none"/></g>
+  <text id="e1" style="font-family:CalB;font-size:58px;fill:#EDEAE6;letter-spacing:-0.3px" x="80" y="1210">Nomad Energy</text>
+  <text id="e2" class="lab" style="fill:#A3A6A8" x="80" y="1320">WHATSAPP</text>
+  <text id="e3" style="font-family:CalB;font-size:88px;fill:#EDEAE6;letter-spacing:-1px" x="80" y="1418">+230 5500 9652</text>
+</g>
+</svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const cl=x=>x<0?0:x>1?1:x;
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const bk=x=>{x=cl(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lin=x=>cl(x);
+const seg=(t,a,b,f=io)=>f((t-a)/(b-a));
+const win=(t,a,b,fi=.35,fo=.35)=>Math.min(seg(t,a,a+fi,eo),1-seg(t,b-fo,b,io));
+
+const S1=0,S2=3.8,S3=8.6,S4=13.4,S5=18.8,S6=23.8,S7=28.0,END=35.0;
+
+const HEADS=[
+ [S1,S2,[['Can solar run',null,.15],['your AC?','AC',.35]]],
+ [S2,S3,[['By day, the panels',null,.15],['run the AC and',null,.3],['charge the battery.',null,1.6]]],
+ [S3,S4,[['At night, the',null,.2],['battery takes over.',null,.35]]],
+ [S4,S5,[['Essentials + 1 AC:',null,.2],['about 6 hours.','6 hours',3.2]]],
+ [S5,S6,[['Essentials + 2 ACs:',null,.2],['about 3 hours.','3 hours',2.2]]],
+ [S6,S7,[['Send a photo of',null,.2],['your CEB bill.',null,.35]]],
+];
+const SUBS=[[S5,S6,'Then CEB carries on.',3.0],[S6,S7,'Tell us how many ACs you run.',1.0]];
+const hg=$('heads'); const HL=[];
+HEADS.forEach(h=>{
+  const g=document.createElementNS(NS,'g'); hg.appendChild(g);
+  const lines=h[2].map((ln,i)=>{
+    const lg=document.createElementNS(NS,'g'); g.appendChild(lg);
+    const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','h'); tx.setAttribute('x',80); tx.setAttribute('y',452+i*76); tx.textContent=ln[0]; lg.appendChild(tx);
+    let ul=null;
+    if(ln[1]){ ul=document.createElementNS(NS,'rect'); ul.setAttribute('height',5); ul.setAttribute('y',452+i*76+12); ul.setAttribute('fill','#EDEAE6'); lg.appendChild(ul); }
+    return {lg,tx,ul,hl:ln[1],at:h[0]+ln[2]};
+  });
+  HL.push({g,a:h[0],b:h[1],lines});
+});
+SUBS.forEach(s=>{
+  const g=document.createElementNS(NS,'g'); hg.appendChild(g);
+  const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','sub'); tx.setAttribute('x',80); tx.setAttribute('y',628); tx.textContent=s[2]; g.appendChild(tx);
+  HL.push({g,a:s[0],b:s[1],lines:[{lg:g,tx,ul:null,at:s[0]+s[3]}]});
+});
+function measure(){
+  HL.forEach(h=>h.lines.forEach(l=>{ if(!l.hl) return;
+    const i=l.tx.textContent.indexOf(l.hl);
+    l.ux=80+l.tx.getSubStringLength(0,i); l.uw=l.tx.getSubStringLength(i,l.hl.length);
+    l.ul.setAttribute('x',l.ux); }));
+}
+function heads(t){
+  HL.forEach(h=>{
+    const vis = t>=h.a-0.01 && t<h.b+0.01;
+    h.g.setAttribute('display',vis?'inline':'none'); if(!vis) return;
+    const out = seg(t,h.b-0.3,h.b,lin);
+    h.lines.forEach(l=>{
+      const p=seg(t,l.at,l.at+0.4,lin);
+      l.lg.setAttribute('opacity',p*(1-out));
+      if(l.ul){ l.ul.setAttribute('width', l.uw*p); }
+    });
+  });
+}
+
+// sun rays
+(function(){ const g=$('sunticks'); for(let i=0;i<8;i++){ const a=i*Math.PI/4; const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',Math.cos(a)*46); l.setAttribute('y1',Math.sin(a)*46); l.setAttribute('x2',Math.cos(a)*60); l.setAttribute('y2',Math.sin(a)*60); g.appendChild(l);} })();
+
+const ICONS=[
+ ['FRIDGE',100,'<rect x="-26" y="-50" width="52" height="96" rx="5"/><line x1="-26" y1="-12" x2="26" y2="-12"/><line x1="16" y1="-38" x2="16" y2="-24"/><line x1="16" y1="0" x2="16" y2="18"/>'],
+ ['LIGHTS',70,'<circle cx="0" cy="-14" r="26"/><path d="M-12 12 L-12 30 L12 30 L12 12"/><line x1="-10" y1="40" x2="10" y2="40"/>'],
+ ['FANS',120,'<circle r="6"/><path d="M0 -6 C-10 -30 10 -44 14 -30 C16 -20 6 -12 0 -6"/><path d="M5 3 C30 4 34 26 20 28 C10 30 6 18 5 3"/><path d="M-5 3 C-22 20 -38 8 -30 -2 C-24 -10 -12 -4 -5 3"/><line x1="0" y1="6" x2="0" y2="46"/>'],
+ ['TV',80,'<rect x="-48" y="-36" width="96" height="62" rx="4"/><line x1="-18" y1="44" x2="18" y2="44"/><line x1="0" y1="26" x2="0" y2="44"/>'],
+ ['WI-FI',20,'<rect x="-40" y="8" width="80" height="30" rx="5"/><line x1="-24" y1="8" x2="-32" y2="-30"/><line x1="24" y1="8" x2="32" y2="-30"/><circle cx="-24" cy="23" r="3"/><circle cx="-10" cy="23" r="3"/>'],
+ ['AC',900,'<rect x="-54" y="-26" width="108" height="44" rx="7"/><line x1="-40" y1="8" x2="40" y2="8"/><path d="M-30 30 l-6 14 M0 30 l0 16 M30 30 l6 14"/>'],
+];
+const IX=[150,290,430,570,710,850];
+const icg=$('icons'); const IC=[];
+ICONS.forEach((ic,i)=>{
+  const g=document.createElementNS(NS,'g'); icg.appendChild(g);
+  g.innerHTML=`<line x1="${IX[i]}" y1="1330" x2="${IX[i]}" y2="1376" stroke="#6B6F72" stroke-width="2"/>
+   <line class="dr" x1="${IX[i]}" y1="1330" x2="${IX[i]}" y2="1376" stroke="#EDEAE6" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+   <g transform="translate(${IX[i]},1440)"><g class="ico" fill="none" stroke-linecap="round" stroke-linejoin="round">${ic[2]}</g>
+   <text class="lab" x="0" y="96" text-anchor="middle">${ic[0]}</text></g>`;
+  IC.push({g,dr:g.querySelector('.dr'),ico:g.querySelector('.ico'),lab:g.querySelector('text'),w:ic[1]});
+});
+const ION=[S4+0.6,S4+0.9,S4+1.2,S4+1.5,S4+1.8,S4+2.3];
+const AC2=S5+0.6;
+
+function chips(t, labels){
+  let x=80;
+  [['cSOL',labels[0]],['cAC',labels[1]],['cBAT',labels[2]]].forEach(([id,[txt,on]])=>{
+    const g=$(id), r=g.querySelector('rect'), tx=g.querySelector('text');
+    tx.textContent=txt; tx.setAttribute('fill', on?'#0B0B0B':'#9A9DA0');
+    r.setAttribute('fill', on?'#EDEAE6':'none'); r.setAttribute('stroke', on?'#EDEAE6':'#6B6F72'); r.setAttribute('stroke-width',2);
+    const w=Math.round(tx.getComputedTextLength()+56);
+    r.setAttribute('x',x); r.setAttribute('width',w); tx.setAttribute('x',x+28); x+=w+16;
+  });
+}
+
+window.render=function(t){
+  heads(t);
+  // wordmark hidden at end card (end card has its own)
+  $('rule').setAttribute('opacity', 1-seg(t,S7,S7+0.3,lin));
+
+  // day / night
+  const night = seg(t,S3,S3+0.8,io);
+  const sunUp = seg(t,0,0.5,lin)*(1-night);
+  $('sun').setAttribute('opacity', sunUp*(t<S4?1:0));
+  $('suncirc').setAttribute('cy', 760+60*night);
+  $('sunticks').setAttribute('transform',`translate(600,${760+60*night})`);
+  $('clock').textContent = t>=S3+0.4?'21:00':'14:00';
+  $('w1').setAttribute('opacity',0.5*night); $('w2').setAttribute('opacity',0.5*night);
+
+  // house visible S1..S3
+  let ho=seg(t,0,0.4,lin)*(1-seg(t,S4,S4+0.4,lin));
+  $('house').setAttribute('opacity',ho);
+  // AC airflow
+  ['a1','a2','a3'].forEach((id,i)=>{ const ph=((t*1.6+i*0.33)%1); $(id).setAttribute('transform',`translate(0,${ph*10})`); $(id).setAttribute('opacity',(1-ph)*ho); });
+  $('dflow').setAttribute('opacity', win(t,0.6,S3+0.4,0.3,0.3));
+
+  // battery
+  let bo=seg(t,S2,S2+0.5,lin)*(1-seg(t,S6,S6+0.3,lin));
+  $('battery').setAttribute('opacity',bo);
+  $('batlab').setAttribute('opacity', win(t,S2+0.4,S4,0.3,0.3));
+  let usable;
+  if(t<S3) usable=0.35+0.65*seg(t,S2+1.6,S3,lin);
+  else if(t<S4) usable=1;
+  else if(t<S5) usable=1-0.25*seg(t,ION[5],S5,lin);
+  else usable=0.75-0.65*seg(t,AC2,S6-0.6,lin);
+  const fillH=368*0.9*usable;
+  $('batfill').setAttribute('y',1254-fillH); $('batfill').setAttribute('height',fillH);
+  $('batlevel').setAttribute('y',1254-fillH-1.5);
+  $('kwhnum').setAttribute('opacity', win(t,S3+0.8,S4,0.3,0.3));
+
+  $('pflow').setAttribute('opacity', win(t,S2+1.4,S3+0.4,0.3,0.3));
+  $('pflowd').setAttribute('stroke-dashoffset', -40*t);
+  $('hflow').setAttribute('opacity', win(t,S3+0.6,S4,0.3,0.3));
+  $('hflowd').setAttribute('stroke-dashoffset', -40*t);
+
+  // chips
+  let lab;
+  if(t<S2) lab=[['SOLAR ON',1],['AC ON',1],['BATTERY',0]];
+  else if(t<S3+0.4) lab=[['SOLAR ON',1],['AC ON',1],['BATTERY CHARGING',1]];
+  else lab=[['SOLAR OFF',0],['AC ON',1],['BATTERY ON',1]];
+  chips(t,lab);
+  $('chips').setAttribute('opacity', seg(t,0.3,0.6,lin)*(1-seg(t,S4,S4+0.3,lin)));
+
+  // counter + load S4..S6
+  const cO=win(t,S4+0.3,S6,0.4,0.3);
+  $('counter').setAttribute('opacity', cO);
+  let v=6;
+  if(t>=S5+0.9) v=6-3*seg(t,S5+0.9,S5+2.2,lin);
+  const appear=seg(t,S4+3.1,S4+3.5,lin);
+  const cur=Math.round(v);
+  $('cA').textContent=cur; $('cA').setAttribute('opacity',appear); $('cB').setAttribute('opacity',0);
+  const wA=$('cA').getComputedTextLength();
+  const nx=68+wA+70;
+  $('cunit').setAttribute('x',68+wA+24); $('cunit').setAttribute('opacity',appear);
+  $('node').setAttribute('transform',`translate(${nx},836)`); $('node').setAttribute('opacity',appear);
+  $('leader').setAttribute('x1',nx); $('leader').setAttribute('x2',68+wA-4); $('leader').setAttribute('y2',880); $('leader').setAttribute('opacity',appear);
+  $('hlab').setAttribute('opacity',appear);
+  let load=0; IC.forEach((ic,i)=>{ load+=ic.w*seg(t,ION[i],ION[i]+0.3,lin); });
+  load+=900*seg(t,AC2,AC2+0.3,lin);
+  const L=Math.round(load/10)*10;
+  $('loadv').textContent=(L>=1000?L.toLocaleString('en-US'):L)+' W';
+
+  $('busg').setAttribute('opacity',cO);
+  $('busd').setAttribute('stroke-dashoffset',-40*t); $('busdr').setAttribute('stroke-dashoffset',-40*t);
+  $('busr').setAttribute('opacity', seg(t,ION[5],ION[5]+0.3,lin));
+  IC.forEach((ic,i)=>{
+    const on=seg(t,ION[i],ION[i]+0.3,lin);
+    ic.g.setAttribute('opacity',cO);
+    ic.ico.setAttribute('stroke', on>0.5?'#EDEAE6':'#6B6F72'); ic.ico.setAttribute('stroke-width',2+2*on);
+    ic.lab.setAttribute('class', on>0.5?'labk':'lab');
+    ic.dr.setAttribute('opacity',on); ic.dr.setAttribute('stroke-dashoffset',-40*t);
+    if(i===5) ic.lab.textContent = t>=AC2 ? 'AC x2' : 'AC';
+  });
+  $('fine').setAttribute('opacity', win(t,S4+0.6,S6,0.4,0.3));
+
+  // CTA bill
+  $('bill').setAttribute('opacity', win(t,S6+0.3,S7,0.3,0.3));
+  $('send').setAttribute('stroke-dashoffset', -40*t);
+
+  // end card
+  $('endcard').setAttribute('opacity', seg(t,S7,S7+0.4,lin));
+  $('eart').setAttribute('opacity', seg(t,S7+0.3,S7+1.2,lin));
+  $('elogo').setAttribute('opacity', seg(t,S7+0.4,S7+0.9,lin));
+  [['e1',1.8],['e2',2.3],['e3',2.4]].forEach(([id,o])=>{ $(id).setAttribute('opacity',seg(t,S7+o,S7+o+0.4,lin)); });
+};
+
+window.renderCover=function(){
+  window.render(2.4);
+  $('heads').setAttribute('display','none');
+  const g=document.createElementNS(NS,'g'); $('s').appendChild(g);
+  ['Can I run my','AC on solar?'].forEach((l,i)=>{
+    const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','d'); tx.setAttribute('x',80); tx.setAttribute('y',480+i*104); tx.textContent=l; g.appendChild(tx);});
+};
+document.fonts.ready.then(()=>{ measure(); window.render(0); document.body.dataset.ready='1'; });
+</script>
+</body></html>
