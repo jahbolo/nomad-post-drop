@@ -1,5 +1,14 @@
 # Reel pack: Can I run my AC on solar? (ac-on-solar)
 
+## v5 final (14.12.2026): approved by Javed, with the end card fix
+Javed on v4: "Yes looks good. Make sure the final page has no delimitation between the logo and the rest. As in a different shade of black."
+- Cause: the end card page was #010101 while the artwork's dark areas held a faint texture, and the browser rounded the soft fade at the band edges to pure black, so a slightly different black showed as a box around the tagline artwork (top edge under the logo, bottom edge above the CEB bill line).
+- Fix (end card only, 29.0 to 35.0 s re-rendered; 0 to 29.0 s and the voice unchanged): end card background pure black #000000; a cleaned copy of the artwork, drafts/ac-on-solar/capture-the-sun-crop-clean.png, with near-black (level 12 and under) set to pure black and a smooth ramp to level 30, flare and tagline untouched (the master in drafts/assets/ is not changed); longer fade of the artwork into the page (in over 0.06 to 0.22 of the band, out over 0.62 to 0.96).
+- Checked on the encoded video at 29.6, 31 and 33.5 s: the left margin is a single value (pure black) top to bottom; with brightness pushed, no band is visible. Before and after: end-card-v4-vs-v5.png.
+- Files (drafts/ac-on-solar/v5/): ac-on-solar-voiced-v5.mp4 (final to post), ac-on-solar-voiced-v5-tiktok.mp4 (3.2 MB), ac-on-solar-novoice-v5.mp4, reel.html, mix.py. Same voice placement and loudness as v4 (-14.6 LUFS, peak -1.4 dBFS). Cover v3/ac-on-solar-cover-v3.png; captions: the v3 captions below.
+- Status: Final approved (Javed, 14 Dec, subject to this fix). Posting Thu 17 Dec 18:30 still needs his go; the boost needs its own OK.
+- For future reels: give end cards a pure black (#000000) background, use the cleaned artwork, and do not fade near-black art over a near-black (not pure) page.
+
 ## v4 voiced (13.12.2026): this is the version for final approval
 Javed said "Yes, voice it first and then we decide" (13 Dec, after the weekly results). Voiced; nothing posted, scheduled or boosted.
 - Voice: Javed Real Voice (X0maoJI9ThGYADts0E6N), eleven_v4, no tags, one take of the v3 cue sheet lines, 34.6 s. 226 credits (balance about 24,800 after).
