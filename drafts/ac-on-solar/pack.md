@@ -1,5 +1,15 @@
 # Reel pack: Can I run my AC on solar? (ac-on-solar)
 
+## v4 voiced (13.12.2026): this is the version for final approval
+Javed said "Yes, voice it first and then we decide" (13 Dec, after the weekly results). Voiced; nothing posted, scheduled or boosted.
+- Voice: Javed Real Voice (X0maoJI9ThGYADts0E6N), eleven_v4, no tags, one take of the v3 cue sheet lines, 34.6 s. 226 credits (balance about 24,800 after).
+- Each line cut at its real pause and placed on its cue, at least 0.18 s apart. Line 4 ("...and one AC: about 6 hours") sped up 8% (pitch kept) so "6 hours" ends at 17.3 s, before the screen moves to 2 ACs. Line 3 starts at 8.2 s, not earlier, because the picture is still daytime before that.
+- Final placements (s): VO1 0.30, VO2 4.24, VO3 8.20, VO4 12.80, VO5 17.49, VO6 21.00, VO7 25.37, VO8 30.31, VO9 32.62 to 34.70 (tagline ends 0.3 s before the last frame).
+- Mix: v3 sound-effects bed lowered 4 dB and ducked under the voice (sidechain); two-pass loudness, -14.6 LUFS integrated, peak -1.4 dBFS. No music.
+- Picture: unchanged v3 (35.0 s, 1080 x 1920, 60 fps). Sync checked on frames at 16.6, 17.3, 17.8, 18.6, 19.0, 20.9, 23.4, 24.4, 25.4, 30.4 and 32.7 s.
+- Files (repo drafts/ac-on-solar/v4/): ac-on-solar-voiced-v4.mp4 (final), ac-on-solar-voiced-v4-tiktok.mp4 (720 x 1280, 30 fps, 3.2 MB, under 3.8 MB), vo-take1.mp3 (raw take), mix.py and filter.txt (how it was placed and mixed). Cover: v3/ac-on-solar-cover-v3.png. Captions: the v3 captions below.
+- Next: Javed's final approval and his go to post (target Thu 17 Dec 18:30), then his OK for a USD 3 a day boost.
+
 ## v3 (12.12.2026, after Javed's notes): this is the version for review
 Javed's notes on v2: (1) the end card keeps "Send us a photo of your CEB bill." as usual, with no extra "Nomad Energy" line; only the voice must not finish on it (the voice ends on the tagline). (2) Show even more ACs and make it clear that a bigger or second battery is then needed.
 
