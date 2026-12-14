@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:CalB;src:url(../CalSansUI-Bold.woff2)}
+@font-face{font-family:CalR;src:url(../CalSansUI-Regular.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#EDEAE6;overflow:hidden}
+svg{display:block}
+.h{font-family:CalB;font-size:72px;fill:#0B0B0B;letter-spacing:-0.36px}
+.d{font-family:CalB;font-size:96px;fill:#0B0B0B;letter-spacing:-0.96px}
+.lab{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#5E6265}
+.labk{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#0B0B0B}
+.fine{font-family:CalR;font-size:24px;fill:#5E6265}
+.big{font-family:CalB;font-size:220px;fill:#0B0B0B;letter-spacing:-4px}
+.sub{font-family:CalR;font-size:40px;fill:#0B0B0B}
+.subb{font-family:CalB;font-size:40px;fill:#0B0B0B}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#0B0B0B" stroke-width="3"/></pattern>
+  <pattern id="dust" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#6B6F72" stroke-width="2"/></pattern>
+  <clipPath id="batclip"><rect x="736" y="846" width="158" height="348" rx="8"/></clipPath>
+  <clipPath id="wipe"><rect id="wiperect" x="0" y="0" width="0" height="1920"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="#EDEAE6"/>
+<image href="../../assets/lockup-charcoal.svg" id="wm" x="80" y="250" width="291" height="58.7"/>
+<rect id="rule" x="80" y="340" width="920" height="1" fill="#6B6F72"/>
+<text id="toplab" class="lab" x="80" y="396">LIFESPAN AND UPKEEP</text>
+<g id="heads"></g>
+
+<!-- S1 HOUSE WITH KEYED PARTS -->
+<g id="house">
+  <g stroke="#0B0B0B" stroke-width="3" fill="#EDEAE6">
+    <polygon points="150,880 260,880 280,850 170,850"/>
+    <polygon points="280,880 390,880 410,850 300,850"/>
+  </g>
+  <rect x="110" y="892" width="440" height="22" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="130" y="914" width="400" height="346" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="300" y="1130" width="70" height="130" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="170" y="970" width="100" height="90" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+  <rect x="400" y="970" width="100" height="90" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+  <!-- inverter and battery on the side wall -->
+  <rect x="640" y="930" width="150" height="190" rx="8" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="668" y="958" width="94" height="44" fill="none" stroke="#0B0B0B" stroke-width="2"/>
+  <rect x="820" y="1000" width="110" height="260" rx="10" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <line x1="80" y1="1262" x2="1000" y2="1262" stroke="#6B6F72" stroke-width="2"/>
+  <!-- keys -->
+  <g id="k1"><line x1="280" y1="846" x2="280" y2="800" stroke="#0B0B0B" stroke-width="1"/><circle cx="280" cy="780" r="20" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="2"/><text class="labk" x="280" y="788" text-anchor="middle" style="letter-spacing:0">1</text></g>
+  <g id="k2"><line x1="715" y1="926" x2="715" y2="880" stroke="#0B0B0B" stroke-width="1"/><circle cx="715" cy="860" r="20" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="2"/><text class="labk" x="715" y="868" text-anchor="middle" style="letter-spacing:0">2</text></g>
+  <g id="k3"><line x1="875" y1="996" x2="875" y2="950" stroke="#0B0B0B" stroke-width="1"/><circle cx="875" cy="930" r="20" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="2"/><text class="labk" x="875" y="938" text-anchor="middle" style="letter-spacing:0">3</text></g>
+  <g id="keylist">
+    <text class="labk" x="80" y="1340">1  PANELS</text>
+    <text class="labk" x="360" y="1340">2  INVERTER</text>
+    <text class="labk" x="660" y="1340">3  BATTERY</text>
+  </g>
+</g>
+
+<!-- S2 BATTERY CYCLES -->
+<g id="sBat" opacity="0">
+  <text class="lab" x="80" y="776">CYCLES AT 80% DEPTH</text>
+  <text id="cyc" class="big" x="68" y="1010">0</text>
+  <text class="subb" x="80" y="1110">One cycle a day:</text>
+  <text class="subb" x="80" y="1166">10 years or more.</text>
+  <rect x="790" y="826" width="50" height="20" rx="4" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="3"/>
+  <g clip-path="url(#batclip)">
+    <rect x="736" y="846" width="158" height="348" fill="#6B6F72" opacity="0.16"/>
+    <rect id="bfill" x="736" y="1194" width="158" height="0" fill="#6B6F72" opacity="0.62"/>
+  </g>
+  <rect x="730" y="840" width="170" height="360" rx="12" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+  <text id="dn" class="labk" x="815" y="1246" text-anchor="middle">DAY</text>
+  <text class="fine" x="80" y="1572">Rating from the battery datasheet, tested at 25 °C.</text>
+</g>
+
+<!-- S3 PANELS -->
+<g id="sPan" opacity="0">
+  <g transform="translate(0,0)">
+    <polygon id="pan" points="160,1180 840,1180 920,860 240,860" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+    <g stroke="#0B0B0B" stroke-width="2">
+      <line x1="330" y1="1180" x2="390" y2="860"/><line x1="500" y1="1180" x2="560" y2="860"/>
+      <line x1="670" y1="1180" x2="730" y2="860"/>
+      <line x1="180" y1="1100" x2="860" y2="1100"/><line x1="200" y1="1020" x2="880" y2="1020"/><line x1="220" y1="940" x2="900" y2="940"/>
+    </g>
+    <polygon id="dustp" points="160,1180 840,1180 920,860 240,860" fill="url(#dust)" opacity="0.8"/>
+  </g>
+  <text class="sub" x="80" y="1290">Rinse off dust and salt</text>
+  <text class="sub" x="80" y="1346">with plain water.</text>
+</g>
+
+<!-- S4 INVERTER -->
+<g id="sInv" opacity="0">
+  <rect x="120" y="790" width="360" height="24" fill="url(#hatch)" opacity="0.5"/>
+  <text class="lab" x="120" y="776">SHADE</text>
+  <rect x="160" y="860" width="280" height="330" rx="12" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="200" y="900" width="200" height="90" fill="none" stroke="#0B0B0B" stroke-width="2"/>
+  <g stroke="#0B0B0B" stroke-width="2"><line x1="200" y1="1060" x2="400" y2="1060"/><line x1="200" y1="1090" x2="400" y2="1090"/><line x1="200" y1="1120" x2="400" y2="1120"/></g>
+  <g id="air" stroke="#6B6F72" stroke-width="3" fill="none">
+    <path d="M120 1180 L120 880"/><path d="M480 1180 L480 880"/>
+  </g>
+  <text class="lab" x="490" y="1230" text-anchor="end">AIR AROUND IT</text>
+  <rect x="620" y="800" width="260" height="440" rx="30" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <text class="lab" x="650" y="860">APP</text>
+  <path id="curve" d="M650 1100 C 700 1100, 710 920, 750 920 C 790 920, 800 1100, 850 1100" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+  <line x1="650" y1="1100" x2="850" y2="1100" stroke="#6B6F72" stroke-width="2"/>
+  <text class="lab" x="650" y="1150">DAILY OUTPUT</text>
+  <text class="sub" x="80" y="1330">The SolisCloud app shows</text>
+  <text class="sub" x="80" y="1386">if anything is off.</text>
+</g>
+
+<!-- S5 YEARLY CHECK -->
+<g id="sChk" opacity="0">
+  <g id="rows"></g>
+  <text class="fine" x="80" y="1572">The LiFePO4 battery has nothing to top up.</text>
+</g>
+
+<!-- S6 WARRANTY -->
+<g id="sWar" opacity="0">
+  <g id="wrows"></g>
+  <text class="sub" x="80" y="1330">Manufacturer warranties plus</text>
+  <text class="sub" x="80" y="1386">a 1-year Nomad workmanship</text>
+  <text class="sub" x="80" y="1442">warranty.</text>
+</g>
+
+<!-- END CARD -->
+<defs>
+  <linearGradient id="artfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.16" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="0.9" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="artmask" maskContentUnits="userSpaceOnUse"><rect x="0" y="540" width="1080" height="521" fill="url(#artfade)"/></mask>
+</defs>
+<g id="endcard" opacity="0">
+  <rect width="1080" height="1920" fill="#000000"/>
+  <image id="elogo" href="../../assets/lockup-bone.svg" x="80" y="250" width="291" height="58.7"/>
+  <g id="eart" mask="url(#artmask)"><image href="../capture-the-sun-crop-clean.png" x="0" y="540" width="1080" height="520" preserveAspectRatio="none"/></g>
+  <text id="e1" style="font-family:CalB;font-size:58px;fill:#EDEAE6;letter-spacing:-0.3px" x="80" y="1210">Send us a photo of your CEB bill.</text>
+  <text id="e2" class="lab" style="fill:#A3A6A8" x="80" y="1320">WHATSAPP</text>
+  <text id="e3" style="font-family:CalB;font-size:88px;fill:#EDEAE6;letter-spacing:-1px" x="80" y="1418">+230 5500 9652</text>
+</g>
+</svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const cl=x=>x<0?0:x>1?1:x;
+const lin=x=>cl(x);
+const seg=(t,a,b,f=lin)=>f((t-a)/(b-a));
+const win=(t,a,b,fi=.3,fo=.3)=>Math.min(seg(t,a,a+fi),1-seg(t,b-fo,b));
+
+const S1=0,S2=3.6,S3=9.2,S4=14.0,S5=18.8,S6=23.4,SE=28.4,END=34.4;
+
+const HEADS=[
+ [S1,S2,[['How long does solar',.1],['last, and what',.2],['upkeep does it need?',.3]]],
+ [S2,S3,[['The battery: built',.1],['for daily use.',.2]]],
+ [S3,S4,[['The panels:',.1],['no moving parts.',.2]]],
+ [S4,S5,[['The inverter:',.1],['shade and air.',.2]]],
+ [S5,S6,[['Once a year:',.1],['a quick check.',.2]]],
+ [S6,SE,[['And the warranty?',.1]]],
+];
+const hg=$('heads'); const HL=[];
+HEADS.forEach(h=>{
+  const g=document.createElementNS(NS,'g'); hg.appendChild(g);
+  const lines=h[2].map((ln,i)=>{
+    const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','h'); tx.setAttribute('x',80); tx.setAttribute('y',480+i*80); tx.textContent=ln[0]; g.appendChild(tx);
+    return {tx,at:h[0]+ln[1]};
+  });
+  HL.push({g,a:h[0],b:h[1],lines});
+});
+function heads(t){
+  HL.forEach(h=>{
+    const vis=t>=h.a && t<h.b; h.g.setAttribute('display',vis?'inline':'none'); if(!vis) return;
+    h.lines.forEach(l=>l.tx.setAttribute('opacity',seg(t,l.at,l.at+0.3)*(1-seg(t,h.b-0.3,h.b))));
+  });
+}
+
+// checklist rows
+const CH=[['FIXINGS','On the roof and the rails'],['CABLES','Runs, clamps and glands'],['CONNECTIONS','Board, isolators, battery']];
+CH.forEach((r,i)=>{
+  const y=800+i*150; const g=document.createElementNS(NS,'g'); g.setAttribute('class','row');
+  g.innerHTML=`<rect x="80" y="${y}" width="56" height="56" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+   <path class="tick" d="M92 ${y+30} L106 ${y+44} L126 ${y+14}" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   <text class="labk" x="168" y="${y+22}">${r[0]}</text><text class="sub" x="168" y="${y+68}">${r[1]}</text>
+   <line x1="80" y1="${y+110}" x2="1000" y2="${y+110}" stroke="#6B6F72" stroke-width="1"/>`;
+  $('rows').appendChild(g);
+});
+const WR=[['PANELS','MANUFACTURER'],['INVERTER','MANUFACTURER'],['BATTERY','MANUFACTURER'],['WORKMANSHIP','1 YEAR, NOMAD']];
+WR.forEach((r,i)=>{
+  const y=800+i*96; const g=document.createElementNS(NS,'g');
+  g.innerHTML=`<line x1="80" y1="${y}" x2="1000" y2="${y}" stroke="#6B6F72" stroke-width="1"/>
+   <text class="lab" x="80" y="${y+58}">${r[0]}</text><text class="subb" x="440" y="${y+62}" style="font-size:32px">${r[1]}</text>`;
+  $('wrows').appendChild(g);
+});
+const lastLine=document.createElementNS(NS,'line'); ['x1','80','y1','1184','x2','1000','y2','1184','stroke','#6B6F72','stroke-width','1'].reduce((a,v,i,arr)=>{if(i%2==0)lastLine.setAttribute(v,arr[i+1]);},0); $('wrows').appendChild(lastLine);
+
+window.render=function(t){
+  heads(t);
+  const endOn=t>=SE;
+  $('toplab').setAttribute('opacity', 1-seg(t,S2-0.3,S2));
+  $('house').setAttribute('opacity', win(t,0,S2,0.3,0.3));
+  $('sBat').setAttribute('opacity', win(t,S2,S3));
+  $('cyc').textContent=Math.round(6000*seg(t,S2+0.4,S2+2.6)).toLocaleString('en-US');
+  const ph=(Math.max(0,t-S2)/1.1)%1, lvl=ph<0.5?ph*2:2-ph*2;
+  $('bfill').setAttribute('height',348*lvl); $('bfill').setAttribute('y',1194-348*lvl);
+  $('dn').textContent=ph<0.5?'DAY':'NIGHT';
+  $('sPan').setAttribute('opacity', win(t,S3,S4));
+  $('dustp').setAttribute('opacity', 0.8*(1-seg(t,S3+1.5,S3+2.5)));
+  $('sInv').setAttribute('opacity', win(t,S4,S5));
+  $('sChk').setAttribute('opacity', win(t,S5,S6));
+  document.querySelectorAll('#rows .tick').forEach((tk,i)=>tk.setAttribute('opacity',t>S5+0.8+i*0.6?1:0));
+  $('sWar').setAttribute('opacity', win(t,S6,SE));
+  $('endcard').setAttribute('opacity', seg(t,SE,SE+0.4));
+  $('eart').setAttribute('opacity', seg(t,SE+0.3,SE+1.2));
+  $('elogo').setAttribute('opacity', seg(t,SE+0.4,SE+1.0));
+  [['e1',1.5],['e2',2.0],['e3',2.1]].forEach(([id,o])=>$(id).setAttribute('opacity',seg(t,SE+o,SE+o+0.4)));
+};
+window.renderCover=function(){
+  window.render(2.0);
+  $('heads').setAttribute('display','none'); $('toplab').setAttribute('opacity',0);
+  const g=document.createElementNS(NS,'g'); $('s').appendChild(g);
+  ['How long does','solar last?'].forEach((l,i)=>{const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','d'); tx.setAttribute('x',80); tx.setAttribute('y',490+i*104); tx.textContent=l; g.appendChild(tx);});
+};
+document.fonts.ready.then(()=>{ window.render(0); document.body.dataset.ready='1'; });
+</script>
+</body></html>
