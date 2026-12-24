@@ -1,0 +1,9 @@
+[0:a]atrim=0.000:3.970,asetpts=PTS-STARTPTS,atempo=1,afade=t=in:d=0.02,afade=t=out:st=3.930:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=200|200[v0];
+[0:a]atrim=3.950:9.610,asetpts=PTS-STARTPTS,atempo=1,afade=t=in:d=0.02,afade=t=out:st=5.620:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=4290|4290[v1];
+[0:a]atrim=9.710:14.850,asetpts=PTS-STARTPTS,atempo=1.06,afade=t=in:d=0.02,afade=t=out:st=4.809:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=10070|10070[v2];
+[0:a]atrim=14.870:19.970,asetpts=PTS-STARTPTS,atempo=1.06,afade=t=in:d=0.02,afade=t=out:st=4.771:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=15039|15039[v3];
+[0:a]atrim=19.950:23.890,asetpts=PTS-STARTPTS,atempo=1.06,afade=t=in:d=0.02,afade=t=out:st=3.677:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=19970|19970[v4];
+[0:a]atrim=23.950:29.330,asetpts=PTS-STARTPTS,atempo=1.05,afade=t=in:d=0.02,afade=t=out:st=5.084:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=23807|23807[v5];
+[0:a]atrim=29.350:31.890,asetpts=PTS-STARTPTS,atempo=1,afade=t=in:d=0.02,afade=t=out:st=2.500:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=29051|29051[v6];
+[0:a]atrim=31.950:34.210,asetpts=PTS-STARTPTS,atempo=1,afade=t=in:d=0.02,afade=t=out:st=2.220:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay=31900|31900[v7];
+[v0][v1][v2][v3][v4][v5][v6][v7]amix=inputs=8:normalize=0,apad=whole_dur=34.6,atrim=0:34.6,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-26.40:measured_TP=-5.72:measured_LRA=2.10:measured_thresh=-37.24:offset=1.29:linear=true[out]
