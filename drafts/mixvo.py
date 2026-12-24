@@ -4,9 +4,26 @@ import subprocess, json, sys
 topic=sys.argv[1]
 P={'lifespan-upkeep':dict(dur=34.6,lines=[(0,3.92,0.2,1),(4.0,9.56,4.2,1),(9.76,14.8,9.9,1.06),(14.92,19.92,14.6,1.06),(20.0,23.84,19.6,1.06),(24.0,29.28,23.6,1.05),(29.4,31.84,29.0,1),(32.0,34.16,31.9,1)]),
    'off-grid-vs-hybrid':dict(dur=35.2,lines=[(0,2.48,0.2,1),(2.96,7.04,3.4,1),(7.28,11.4,8.6,1),(11.6,16.4,13.4,1),(16.64,20.0,19.6,1),(20.04,23.76,23.1,1),(23.88,26.48,27.2,1),(26.6,28.96,30.0,1),(29.16,31.28,32.6,1)])}[topic]
-d=f'{topic}/v3'; pad=0.05; prev=-1; f=[]
+d=f'{topic}/v3'; prev=-1; f=[]
+# snap each cut to the real pauses in the take (word timings run late, which clipped first syllables)
+import re as _re
+r=subprocess.run(['ffmpeg','-hide_banner','-i',f'{d}/vo-take1.mp3','-af','silencedetect=noise=-38dB:d=0.1','-f','null','-'],capture_output=True,text=True).stderr
+st=[float(x) for x in _re.findall(r'silence_start: ([0-9.]+)',r)]; en=[float(x) for x in _re.findall(r'silence_end: ([0-9.]+)',r)]
+sil=[]
+for a_,b_ in zip(st,en):
+    if sil and a_-sil[-1][1]<0.05: sil[-1][1]=b_
+    else: sil.append([a_,b_])
+TOT=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{d}/vo-take1.mp3'],capture_output=True,text=True).stdout)
+NL=len(P['lines'])
 for i,(a,b,c,k) in enumerate(P['lines']):
-    a=max(0,a-pad); b=b+pad; t=max(c,prev+0.12); L=(b-a)/k; prev=t+L
+    if i>0:
+        s0,e0=min(sil,key=lambda z:abs(z[1]-a)); a=max(s0,e0-0.05)
+    else: a=0
+    if i<NL-1:
+        s0,e0=min(sil,key=lambda z:abs(z[0]-b)); b=min(e0,s0+0.08)
+    else: b=TOT
+    print(f'  cut {a:6.2f}-{b:6.2f}')
+    t=max(c,prev+0.12); L=(b-a)/k; prev=t+L
     print(f'line {i+1}: {t:6.2f} -> {prev:6.2f}')
     f.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,atempo={k},afade=t=in:d=0.02,afade=t=out:st={L-0.04:.3f}:d=0.04,aresample=48000,aformat=channel_layouts=stereo,adelay={int(t*1000)}|{int(t*1000)}[v{i}]")
 assert prev<=P['dur']-0.2, prev
