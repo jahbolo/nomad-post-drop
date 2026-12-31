@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:CalB;src:url(../CalSansUI-Bold.woff2)}
+@font-face{font-family:CalR;src:url(../CalSansUI-Regular.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#EDEAE6;overflow:hidden}
+svg{display:block}
+.h{font-family:CalB;font-size:72px;fill:#0B0B0B;letter-spacing:-0.36px}
+.d{font-family:CalB;font-size:96px;fill:#0B0B0B;letter-spacing:-0.96px}
+.lab{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#5E6265}
+.labk{font-family:CalR;font-size:22px;letter-spacing:3.1px;fill:#0B0B0B}
+.chip{font-family:CalR;font-size:26px;letter-spacing:3.6px}
+.fine{font-family:CalR;font-size:24px;fill:#5E6265}
+.big{font-family:CalB;font-size:128px;fill:#0B0B0B;letter-spacing:-2px}
+.sub{font-family:CalR;font-size:40px;fill:#0B0B0B}
+.subs{font-family:CalR;font-size:30px;fill:#5E6265}
+.subb{font-family:CalB;font-size:40px;fill:#0B0B0B}
+.val{font-family:CalB;font-size:40px;fill:#0B0B0B}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#0B0B0B" stroke-width="3"/></pattern>
+  <pattern id="lit" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#6B6F72" stroke-width="2"/></pattern>
+  <clipPath id="wmclip"><rect id="wmrect" x="70" y="240" width="320" height="80"/></clipPath>
+  <clipPath id="mclip"><rect x="80" y="850" width="860" height="72" rx="8"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="#EDEAE6"/>
+<g clip-path="url(#wmclip)"><image href="../../assets/lockup-charcoal.svg" x="80" y="250" width="291" height="58.7"/></g>
+<rect id="rule" x="80" y="340" width="920" height="1" fill="#6B6F72"/>
+<text id="toplab" class="lab" x="80" y="396">POWER CUT, EXAMPLE 5 kW SYSTEM</text>
+<g id="heads"></g>
+
+<!-- S1/S2 HOUSE, CEB OFF, BATTERY ON, PUMP STARTS -->
+<g id="house">
+  <g id="hdraw" fill="none" stroke="#0B0B0B" stroke-width="4">
+    <path pathLength="1" d="M200 892 H580 V914 H200 Z"/>
+    <path pathLength="1" d="M220 914 V1260 H560 V914"/>
+    <path pathLength="1" d="M360 1260 V1130 H420 V1260"/>
+    <path pathLength="1" stroke-width="3" d="M245 970 H335 V1060 H245 Z"/>
+    <path pathLength="1" stroke-width="3" d="M445 970 H535 V1060 H445 Z"/>
+    <!-- roof tank -->
+    <path pathLength="1" d="M450 892 V818 Q450 804 464 804 H526 Q540 804 540 818 V892"/>
+    <path pathLength="1" stroke-width="2" d="M450 830 H540"/>
+    <!-- inverter -->
+    <path pathLength="1" d="M648 930 H782 Q790 930 790 938 V1112 Q790 1120 782 1120 H648 Q640 1120 640 1112 V938 Q640 930 648 930 Z"/>
+    <path pathLength="1" stroke-width="2" d="M668 958 H762 V1002 H668 Z"/>
+    <!-- battery -->
+    <path pathLength="1" d="M830 1000 H920 Q930 1000 930 1010 V1250 Q930 1260 920 1260 H830 Q820 1260 820 1250 V1010 Q820 1000 830 1000 Z"/>
+    <!-- pump: motor body and housing -->
+    <path pathLength="1" d="M84 1206 H132 V1258 H84 Z"/>
+    <path pathLength="1" stroke-width="2" d="M92 1206 V1258 M102 1206 V1258 M112 1206 V1258"/>
+  </g>
+  <circle id="pvol" cx="158" cy="1232" r="26" fill="#EDEAE6" stroke="#0B0B0B" stroke-width="4"/>
+  <g id="imp" transform="translate(158,1232)">
+    <path d="M0 0 L0 -17 M0 0 L14.7 8.5 M0 0 L-14.7 8.5" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round"/>
+    <circle r="4" fill="#0B0B0B"/>
+  </g>
+  <clipPath id="tclip"><rect x="452" y="806" width="86" height="84" rx="12"/></clipPath>
+  <rect id="tank" x="452" y="860" width="86" height="40" fill="url(#lit)" clip-path="url(#tclip)"/>
+  <rect id="w1" x="247" y="972" width="86" height="86" fill="url(#lit)"/>
+  <rect id="w2" x="447" y="972" width="86" height="86" fill="url(#lit)"/>
+  <line x1="80" y1="1262" x2="1000" y2="1262" stroke="#6B6F72" stroke-width="2"/>
+  <!-- water pipe: pump up the wall to the roof tank -->
+  <path id="pipeb" d="M158 1206 V860 H470 V836" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="pipe" d="M158 1206 V860 H470 V836" fill="none" stroke="#6B6F72" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <!-- CEB supply into the inverter -->
+  <path id="ceb" d="M940 860 H715 V930" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <!-- battery to inverter to house -->
+  <path d="M875 1000 V960 H790" fill="none" stroke="#6B6F72" stroke-width="2" id="fl1b"/>
+  <path id="fl1" d="M875 1000 V960 H790" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <path d="M640 1060 H560" fill="none" stroke="#6B6F72" stroke-width="2" id="fl2b"/>
+  <path id="fl2" d="M640 1060 H560" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <!-- back-up circuit to the pump, under the ground line -->
+  <path id="bkb" d="M715 1120 V1288 H108 V1258" fill="none" stroke="#6B6F72" stroke-width="2"/>
+  <path id="bk" d="M715 1120 V1288 H108 V1258" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <text id="bklab" class="lab" x="240" y="1322">BACK-UP CIRCUIT TO THE PUMP</text>
+  <g id="chips"></g>
+</g>
+
+<!-- METER SCENE -->
+<g id="sMeter" opacity="0">
+  <text id="tlab" class="lab" x="80" y="690">RUNNING AT ONCE</text>
+  <text id="tot" class="big" x="72" y="812">0 W</text>
+  <g id="state"><rect id="strect" x="0" y="756" width="10" height="52" rx="26" fill="#0B0B0B"/><text id="sttx" class="chip" x="0" y="792" fill="#EDEAE6">FITS</text></g>
+  <rect id="mbg" x="80" y="850" width="860" height="72" rx="8" fill="#6B6F72" fill-opacity="0.12"/>
+  <g clip-path="url(#mclip)">
+    <rect id="mfill" x="80" y="850" width="0" height="72" fill="#6B6F72" opacity="0.6"/>
+    <rect id="mlev" x="80" y="850" width="3" height="72" fill="#0B0B0B"/>
+  </g>
+  <rect id="mbox" x="80" y="850" width="860" height="72" rx="8" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+  <g id="ticks"></g>
+  <g id="limit">
+    <line id="lline" x1="797" y1="830" x2="797" y2="942" stroke="#0B0B0B" stroke-width="3" stroke-dasharray="10 6"/>
+    <text id="llab" class="labk" x="797" y="984" text-anchor="middle">LIMIT 5,000 W</text>
+    <g id="lnode" transform="translate(797,886)">
+      <circle r="26" fill="none" stroke="#0B0B0B" stroke-width="2"/>
+      <line x1="-36" y1="0" x2="36" y2="0" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>
+      <line x1="0" y1="-36" x2="0" y2="36" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="10 4 3 4"/>
+      <circle r="7" fill="#D4AF37"/>
+    </g>
+  </g>
+  <g id="rows"></g>
+  <g id="mfine"><text class="fine" x="80" y="1540">Example. Back-up circuits only.</text><text class="fine" x="80" y="1574">Pump: typical 1 hp rating plate. Check yours.</text></g>
+</g>
+
+<!-- RUNTIME SCENE -->
+<g id="sRun" opacity="0">
+  <text class="lab" x="80" y="690" id="blab">ONE 10 kWh BATTERY</text>
+  <g id="bat">
+    <rect x="80" y="720" width="820" height="110" rx="10" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+    <rect x="900" y="752" width="20" height="46" rx="4" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+    <rect id="busable" x="88" y="728" width="0" height="94" rx="4" fill="#6B6F72" opacity="0.5"/>
+    <rect id="bres" x="818" y="728" width="74" height="94" rx="4" fill="url(#hatch)" opacity="0"/>
+    <text id="btx" class="subb" x="112" y="790">About 9 kWh to use</text>
+  </g>
+  <text id="hlab" class="lab" x="80" y="930">HOURS ON THE BATTERY</text>
+  <g id="hrows"></g>
+  <g id="rfine"><text class="fine" x="80" y="1540">Example. Power cut at night, 8% losses counted.</text><text class="fine" x="80" y="1574">The pump only draws power while water runs.</text></g>
+</g>
+
+<!-- CIRCUITS SCENE -->
+<g id="sCirc" opacity="0">
+  <g id="cdraw" fill="none" stroke="#0B0B0B" stroke-width="4">
+    <path pathLength="1" d="M92 780 H228 Q240 780 240 792 V968 Q240 980 228 980 H92 Q80 980 80 968 V792 Q80 780 92 780 Z"/>
+    <path pathLength="1" stroke-width="2" d="M104 806 H216 V850 H104 Z"/>
+  </g>
+  <g id="cl" fill="none" stroke="#0B0B0B" stroke-width="3"></g>
+  <g id="ctx"></g>
+  <g id="cs1"><text class="sub" x="80" y="1420">We wire it to the battery,</text></g>
+  <g id="cs2"><text class="sub" x="80" y="1476">and size the system for it.</text></g>
+</g>
+
+<!-- END CARD -->
+<defs>
+  <linearGradient id="artfade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.22" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="0.62" stop-color="#fff" stop-opacity="1"/><stop offset="0.96" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="artmask" maskContentUnits="userSpaceOnUse"><rect x="-60" y="520" width="1200" height="560" fill="url(#artfade)"/></mask>
+</defs>
+<rect id="blackwipe" x="0" y="1920" width="1080" height="0" fill="#000000"/>
+<g id="endcard" opacity="0">
+  <rect width="1080" height="1920" fill="#000000"/>
+  <g id="eart" mask="url(#artmask)"><image href="../capture-the-sun-crop-clean.png" x="0" y="540" width="1080" height="520" preserveAspectRatio="none"/></g>
+  <clipPath id="ewclip"><rect id="ewrect" x="170" y="1150" width="0" height="200"/></clipPath>
+  <g id="ewm" clip-path="url(#ewclip)"><image href="../../assets/lockup-bone.svg" x="180" y="1176" width="720" height="145.2"/></g>
+  <rect id="erule" x="180" y="1392" width="0" height="1" fill="#6B6F72"/>
+  <text id="e3" style="font-family:CalR;font-size:30px;letter-spacing:4.2px;fill:#A3A6A8" x="540" y="1462" text-anchor="middle">WHATSAPP  +230 5500 9652</text>
+</g>
+</svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const cl=x=>x<0?0:x>1?1:x;
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const bk=x=>{x=cl(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const seg=(t,a,b,f=io)=>f((t-a)/(b-a));
+const lift=(id,t,a,d=0.5,dy=24)=>{const p=seg(t,a,a+d,eo); $(id).setAttribute('opacity',p); $(id).setAttribute('transform',`translate(0,${(1-p)*dy})`); return p;};
+
+const S1=0,S2=3.6,SM=7.8,SB=14.6,SC=24.4,SE=28.8,END=35.0;
+const T_ESS=8.0,T_PUMP=9.8,T_FIT=11.6;
+const T_B=14.8,T_H1=18.4,T_H2=20.0,T_H3=21.6;
+const PUMP_ON=4.2;
+
+function scene(id,t,a,b,last){
+  const pin=seg(t,a-0.15,a+0.35,eo), pout=last?0:seg(t,b-0.35,b+0.05,io);
+  const o=Math.min(pin,1-pout); const x=40*(1-pin)-50*pout;
+  $(id).setAttribute('opacity',o); $(id).setAttribute('transform',`translate(${x},0)`);
+  $(id).setAttribute('display', (t>=a-0.16&&t<=b+0.06)?'inline':'none');
+}
+
+const HEADS=[
+ [S1,S2,[['Power cut.',null,-.9],['Will my water pump',null,-.75],['still work?','still work',-.6]]],
+ [S2,SM,[['Yes, if it is on',null,-.02],['the battery circuit.','battery circuit',.12]]],
+ [SM,T_FIT,[['Pump plus essentials:',null,-.02],['the watts add up.','add up',.12]]],
+ [T_FIT,SB,[['Well under 5,000 W.',null,-.02],['It all runs.','all runs',.12]]],
+ [SB,T_H1,[['A 10 kWh battery:',null,-.02],['about 9 kWh to use.','9 kWh',.12]]],
+ [T_H1,SC,[['The pump only runs',null,-.02],['when water is used.','water is used',.12]]],
+ [SC,SE,[['Tell us what',null,-.02],['must keep running.','keep running',.12]]],
+];
+const hg=$('heads'); const HL=[];
+HEADS.forEach(h=>{
+  const g=document.createElementNS(NS,'g'); hg.appendChild(g);
+  const lines=h[2].map((ln,i)=>{
+    const lg=document.createElementNS(NS,'g'); g.appendChild(lg);
+    const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','h'); tx.setAttribute('x',80); tx.setAttribute('y',480+i*80); tx.textContent=ln[0]; lg.appendChild(tx);
+    let ul=null; if(ln[1]){ul=document.createElementNS(NS,'rect'); ul.setAttribute('height',4); ul.setAttribute('y',480+i*80+12); ul.setAttribute('fill','#0B0B0B'); lg.appendChild(ul);}
+    return {lg,tx,ul,hl:ln[1],at:h[0]+ln[2]};
+  });
+  HL.push({g,a:h[0],b:h[1],lines});
+});
+function heads(t){
+  HL.forEach(h=>{
+    const vis=t>=h.a-0.01 && t<h.b+0.01; h.g.setAttribute('display',vis?'inline':'none'); if(!vis) return;
+    const out=seg(t,h.b-0.3,h.b-0.02,io);
+    h.lines.forEach(l=>{ const p=seg(t,l.at,l.at+0.45,eo);
+      l.lg.setAttribute('transform',`translate(0,${(1-p)*26-out*18})`); l.lg.setAttribute('opacity',p*(1-out));
+      if(l.ul) l.ul.setAttribute('width',l.uw*seg(t,l.at+0.4,l.at+0.95,io)); });
+  });
+}
+
+// chips
+const CH=[];
+for(let i=0;i<3;i++){ const g=document.createElementNS(NS,'g'); $('chips').appendChild(g);
+  g.innerHTML=`<rect rx="26" height="52" y="1366" stroke="#0B0B0B" stroke-width="2"/><text class="chip" y="1401"></text>`;
+  CH.push({g,r:g.querySelector('rect'),tx:g.querySelector('text')}); }
+function chipSet(o,label,state,x){ o.tx.textContent=label+'  '+state; const w=o.tx.getComputedTextLength(); const on=(state==='ON');
+  o.r.setAttribute('x',x); o.r.setAttribute('width',w+52); o.tx.setAttribute('x',x+26);
+  o.r.setAttribute('fill',on?'#0B0B0B':'#EDEAE6'); o.tx.setAttribute('fill',on?'#EDEAE6':'#0B0B0B'); return x+w+52; }
+
+// meter rows
+const ICONS={
+ ess:`<circle cx="32" cy="26" r="18" fill="none" stroke="#0B0B0B" stroke-width="3"/><path d="M24 44 V54 H40 V44" fill="none" stroke="#0B0B0B" stroke-width="3"/><line x1="26" y1="60" x2="38" y2="60" stroke="#0B0B0B" stroke-width="3"/>`,
+ pump:`<rect x="2" y="22" width="30" height="34" fill="none" stroke="#0B0B0B" stroke-width="3"/><circle cx="46" cy="39" r="16" fill="none" stroke="#0B0B0B" stroke-width="3"/><path d="M46 23 V6 H62" fill="none" stroke="#0B0B0B" stroke-width="3"/>`
+};
+const LOADS=[['ess','ESSENTIALS','Fridge, lights, fans, TV, Wi-Fi',390,T_ESS],['pump','WATER PUMP','Booster pump, 1 hp',1100,T_PUMP]];
+const ROWS=LOADS.map((L,i)=>{ const y=1030+i*122; const g=document.createElementNS(NS,'g'); $('rows').appendChild(g);
+  g.innerHTML=`<g transform="translate(80,${y})">${ICONS[L[0]]}</g><text class="labk" x="176" y="${y+22}">${L[1]}</text><text class="subs" x="176" y="${y+62}">${L[2]}</text><text class="val" x="940" y="${y+50}" text-anchor="end">${L[3].toLocaleString('en-US')} W</text>`;
+  return {g,w:L[3],at:L[4]}; });
+for(let w=1000;w<=6000;w+=1000){ if(w===5000) continue; const x=80+w*860/6000; const l=document.createElementNS(NS,'line');
+  [['x1',x],['x2',x],['y1',922],['y2',938],['stroke','#6B6F72'],['stroke-width',2]].forEach(([k,v])=>l.setAttribute(k,v)); $('ticks').appendChild(l); }
+const X=w=>80+w*860/6000;
+
+// hour rows: 0 to 24 h across x 80 to 940
+const HR=[['ESSENTIALS ONLY',20,T_H1],['PLUS 1 HOUR OF PUMPING',18,T_H2],['PLUS 2 HOURS OF PUMPING',16,T_H3]];
+const HRS=HR.map((h,i)=>{ const y=990+i*150; const g=document.createElementNS(NS,'g'); $('hrows').appendChild(g);
+  g.innerHTML=`<text class="labk" x="80" y="${y}">${h[0]}</text><rect x="80" y="${y+20}" width="860" height="56" rx="6" fill="#6B6F72" fill-opacity="0.12"/><rect class="hb" x="80" y="${y+20}" width="0" height="56" rx="6" fill="#6B6F72" fill-opacity="0.6"/><text class="val hv" x="940" y="${y-2}" text-anchor="end"></text>`;
+  return {g,bar:g.querySelector('.hb'),v:g.querySelector('.hv'),h:h[1],at:h[2]}; });
+
+// circuits: inverter to three back-up circuits
+const CIRC=[['FRIDGE AND LIGHTS',820],['FANS, TV, WI-FI',940],['WATER PUMP',1060]];
+CIRC.forEach((c,i)=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('d',`M240 ${880} H300 V${c[1]} H560`); p.setAttribute('pathLength',1); $('cl').appendChild(p);
+  const tx=document.createElementNS(NS,'text'); tx.setAttribute('class',i===2?'subb':'sub'); tx.setAttribute('x',584); tx.setAttribute('y',c[1]+14); tx.textContent=i===2?'Water pump':(i===0?'Fridge, lights':'Fans, TV, Wi-Fi'); $('ctx').appendChild(tx); });
+
+function measure(){
+  HL.forEach(h=>h.lines.forEach(l=>{ if(!l.hl) return; const i=l.tx.textContent.indexOf(l.hl);
+    l.ux=80+l.tx.getSubStringLength(0,i); l.uw=l.tx.getSubStringLength(i,l.hl.length); l.ul.setAttribute('x',l.ux); }));
+}
+
+window.render=function(t){
+  heads(t);
+  $('wmrect').setAttribute('width', 320*(1-seg(t,SE-0.45,SE-0.15,io)));
+  $('rule').setAttribute('width', 920*(1-seg(t,SE-0.2,SE+0.25,io)));
+  $('toplab').setAttribute('opacity', 1-seg(t,SE-0.4,SE-0.1,io));
+
+  // house
+  scene('house',t,-1,SM);
+  [...$('hdraw').children].forEach((p,i)=>{ p.setAttribute('stroke-dasharray',1); p.setAttribute('stroke-dashoffset',0); });
+  ['pvol','imp'].forEach(id=>$(id).setAttribute('opacity',1));
+  const lvl=seg(t,PUMP_ON+0.4,SM-0.4,io); $('tank').setAttribute('y',866-40*lvl); $('tank').setAttribute('height',30+40*lvl);
+  const cut=1.0;
+  $('ceb').setAttribute('opacity', t<cut?1-seg(t,cut-0.15,cut,io):0); $('ceb').setAttribute('stroke-dashoffset',70*t);
+  const fo=seg(t,cut,cut+0.3,eo);
+  ['fl1b','fl2b','fl1','fl2'].forEach(id=>$(id).setAttribute('opacity',fo));
+  $('fl1').setAttribute('stroke-dashoffset',-70*t); $('fl2').setAttribute('stroke-dashoffset',-70*t);
+  ['w1','w2'].forEach(id=>$(id).setAttribute('opacity',1));
+  // back-up circuit to the pump draws in, then the pump spins and water moves
+  const bp=seg(t,PUMP_ON-0.6,PUMP_ON,io);
+  $('bkb').setAttribute('opacity',bp); $('bk').setAttribute('opacity',bp); $('bk').setAttribute('stroke-dashoffset',-70*t);
+  $('bklab').setAttribute('opacity',seg(t,PUMP_ON-0.2,PUMP_ON+0.2,eo));
+  const on=t>=PUMP_ON; const spin=on? (t-PUMP_ON)*720*seg(t,PUMP_ON,PUMP_ON+0.6,x=>cl(x)) : 0;
+  $('imp').setAttribute('transform',`translate(158,1232) rotate(${spin})`);
+  const wp=seg(t,PUMP_ON+0.1,PUMP_ON+0.5,eo); $('pipe').setAttribute('opacity',wp); $('pipe').setAttribute('stroke-dashoffset',-60*t);
+  let x=80; const after=t>=cut;
+  x=chipSet(CH[0],'CEB',after?'OFF':'ON',x)+24; x=chipSet(CH[1],'BATTERY',after?'ON':'STANDBY',x)+24; chipSet(CH[2],'PUMP',on?'ON':'OFF',x);
+  $('chips').setAttribute('opacity',1);
+  CH.forEach((c,i)=>{ const at=i===2?PUMP_ON:cut; const q=seg(t,at,at+0.3,x=>cl(x)); const s2=(t>=at&&t<at+0.4)?0.88+0.12*bk(q):1; const bx=+c.r.getAttribute('x')+(+c.r.getAttribute('width'))/2; c.g.setAttribute('transform',`translate(${bx},1392) scale(${s2}) translate(${-bx},-1392)`); });
+
+  // meter
+  scene('sMeter',t,SM,SB);
+  let total=0;
+  ROWS.forEach((r,i)=>{ const p=seg(t,r.at,r.at+0.5,eo);
+    r.g.setAttribute('opacity',p); r.g.setAttribute('transform',`translate(${(1-p)*30},0)`);
+    total+=r.w*seg(t,r.at+0.15,r.at+1.0,io); });
+  $('tot').textContent=(Math.round(total/10)*10).toLocaleString('en-US')+' W';
+  const any=seg(t,SM-0.3,SM+0.15,eo); ['mbg','mbox','ticks'].forEach(id=>$(id).setAttribute('opacity',any));
+  const tp=seg(t,T_ESS+0.2,T_ESS+0.55,eo); ['tlab','tot'].forEach(id=>$(id).setAttribute('opacity',tp)); $('tot').setAttribute('transform',`translate(0,${(1-tp)*20})`);
+  $('mfill').setAttribute('width',X(total)-80);
+  $('mlev').setAttribute('x',X(total)-1.5); $('mlev').setAttribute('opacity',total>1?1:0);
+  const lp=seg(t,SM+0.2,SM+0.8,io); $('lline').setAttribute('y2',830+112*lp);
+  $('llab').setAttribute('opacity',seg(t,SM+0.5,SM+0.9,eo));
+  const np=seg(t,SM+0.8,SM+1.3,x=>cl(x)); $('lnode').setAttribute('opacity',seg(t,SM+0.8,SM+1.0,eo));
+  $('lnode').setAttribute('transform',`translate(797,886) scale(${0.6+0.4*bk(np)})`);
+  const sv=seg(t,T_FIT-0.3,T_FIT+0.1,eo);
+  const tw=$('tot').getComputedTextLength(), sw=$('sttx').getComputedTextLength();
+  const sx=72+tw+32; $('strect').setAttribute('x',sx); $('strect').setAttribute('width',sw+48); $('sttx').setAttribute('x',sx+24);
+  const pop=seg(t,T_FIT-0.3,T_FIT+0.1,x=>cl(x)); const scl=0.85+0.15*bk(pop);
+  $('state').setAttribute('transform',`translate(${sx},782) scale(${scl}) translate(${-sx},-782)`); $('state').setAttribute('opacity',sv);
+  lift('mfine',t,T_ESS+0.8,0.5,12);
+
+  // runtime
+  scene('sRun',t,SB,SC);
+  lift('blab',t,SB-0.25); lift('bat',t,SB-0.2);
+  $('busable').setAttribute('width',730*seg(t,T_B,T_B+1.6,io));
+  $('bres').setAttribute('opacity',seg(t,T_B+1.4,T_B+1.8,eo));
+  $('btx').setAttribute('opacity',seg(t,T_B+1.0,T_B+1.5,eo));
+  lift('hlab',t,T_H1-0.2);
+  HRS.forEach(r=>{ const p=seg(t,r.at,r.at+0.4,eo); r.g.setAttribute('opacity',p); r.g.setAttribute('transform',`translate(0,${(1-p)*20})`);
+    const k=seg(t,r.at+0.2,r.at+1.2,io); r.bar.setAttribute('width',860*r.h/24*k);
+    r.v.textContent=`about ${r.h} h`; const vq=seg(t,r.at+1.0,r.at+1.4,eo); r.v.setAttribute('opacity',vq); r.v.setAttribute('transform',`translate(${(1-vq)*-16},0)`); });
+  lift('rfine',t,T_H1+0.6,0.5,12);
+
+  // circuits
+  scene('sCirc',t,SC,SE+0.05);
+  $('sCirc').setAttribute('opacity', Math.min(seg(t,SC-0.3,SC+0.15,eo), 1-seg(t,SE-0.2,SE+0.25,io)));
+  [...$('cdraw').children].forEach((p,i)=>{ p.setAttribute('stroke-dasharray',1); p.setAttribute('stroke-dashoffset',1-seg(t,SC-0.2+i*0.08,SC+0.4+i*0.08,io)); });
+  [...$('cl').children].forEach((p,i)=>{ p.setAttribute('stroke-dasharray',1); p.setAttribute('stroke-dashoffset',1-seg(t,SC+0.5+i*0.25,SC+1.1+i*0.25,io)); });
+  [...$('ctx').children].forEach((p,i)=>{ const q=seg(t,SC+0.9+i*0.25,SC+1.3+i*0.25,eo); p.setAttribute('opacity',q); p.setAttribute('transform',`translate(${(1-q)*20},0)`); });
+  lift('cs1',t,SC+1.9); lift('cs2',t,SC+2.2);
+
+  // end card
+  const bw=seg(t,SE-0.1,SE+0.45,io); $('blackwipe').setAttribute('y',1920*(1-bw)); $('blackwipe').setAttribute('height',1920*bw);
+  $('endcard').setAttribute('opacity', t>=SE+0.45?1:0);
+  const pa=seg(t,SE+0.5,SE+1.8,eo); $('eart').setAttribute('opacity',pa);
+  $('eart').setAttribute('transform',`translate(540,800) scale(${1.04-0.04*seg(t,SE+0.5,END,eo)}) translate(-540,-800)`);
+  const w=seg(t,SE+1.2,SE+2.3,io); $('ewrect').setAttribute('width',740*w);
+  const sc=1.03-0.03*seg(t,SE+1.2,SE+3.2,eo);
+  $('ewm').setAttribute('transform',`translate(540,1248) scale(${sc}) translate(-540,-1248)`);
+  $('ewm').setAttribute('opacity',seg(t,SE+1.2,SE+1.6,eo));
+  const r=seg(t,SE+2.1,SE+2.8,io); $('erule').setAttribute('x',540-360*r); $('erule').setAttribute('width',720*r);
+  const p=seg(t,SE+2.5,SE+3.0,eo); $('e3').setAttribute('opacity',p); $('e3').setAttribute('transform',`translate(0,${(1-p)*16})`);
+};
+
+window.renderCover=function(){
+  window.render(6.0);
+  $('heads').setAttribute('display','none');
+  const g=document.createElementNS(NS,'g'); $('s').appendChild(g);
+  ['Power cut.','Will my water','pump still work?'].forEach((l,i)=>{const tx=document.createElementNS(NS,'text'); tx.setAttribute('class','d'); tx.setAttribute('x',80); tx.setAttribute('y',500+i*104); tx.textContent=l; g.appendChild(tx);});
+  $('house').setAttribute('transform','translate(0,110)');
+};
+document.fonts.ready.then(()=>{ measure(); window.render(0); document.body.dataset.ready='1'; });
+</script>
+</body></html>
